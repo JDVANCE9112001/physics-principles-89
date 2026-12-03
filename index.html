@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>物理原理 I · 第八—九章讲义：从相对论到量子</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,strict:false});"></script>
+<style>
+  :root{
+    --ink:#1b1b1f;
+    --ink-2:#3d4048;
+    --ink-3:#6b6f7a;
+    --paper:#fbfaf7;
+    --rule:#d9d5cc;
+    --indigo:#1f3a5f;
+    --indigo-l:#e8eef6;
+    --cinnabar:#a8322a;
+    --cinnabar-l:#fbeeec;
+    --amber:#8a6114;
+    --amber-l:#fbf3e0;
+    --jade:#1f5b4a;
+    --jade-l:#e8f2ee;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:#e9e6df;
+    color:var(--ink);
+    font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun",Georgia,"Times New Roman",serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:860px;
+    margin:0 auto;
+    background:var(--paper);
+    padding:64px 76px 96px;
+    box-shadow:0 2px 40px rgba(0,0,0,.13);
+  }
+  /* ---------- 封面 ---------- */
+  .cover{
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-bottom:3px double var(--rule);
+    margin-bottom:56px;
+    padding-bottom:48px;
+  }
+  .cover .kicker{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12px;letter-spacing:.32em;color:var(--ink-3);
+    text-transform:uppercase;margin-bottom:30px;
+  }
+  .cover h1{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:44px;line-height:1.28;font-weight:700;
+    margin:0 0 10px;letter-spacing:.02em;
+  }
+  .cover h1 .thin{font-weight:300;color:var(--indigo);}
+  .cover .sub{
+    font-size:19px;color:var(--ink-2);margin:14px 0 40px;line-height:1.7;
+  }
+  .cover .sub em{font-style:normal;color:var(--cinnabar);}
+  .cover .meta{
+    font-family:"Source Han Sans SC","PingFang SC",sans-serif;
+    font-size:13.5px;color:var(--ink-3);line-height:2.1;
+    border-left:3px solid var(--indigo);padding-left:16px;
+  }
+  .cover .meta b{color:var(--ink-2);font-weight:600;}
+  /* ---------- 标题层级 ---------- */
+  h2.part{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px;letter-spacing:.3em;color:var(--cinnabar);
+    margin:86px 0 6px;font-weight:600;text-transform:uppercase;
+  }
+  h2.part + h3.parttitle{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:31px;font-weight:700;line-height:1.35;
+    margin:0 0 8px;letter-spacing:.01em;
+  }
+  .partline{height:1px;background:var(--rule);margin:22px 0 34px;}
+  h3.sec{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:22px;font-weight:700;line-height:1.45;
+    margin:52px 0 14px;padding-bottom:8px;
+    border-bottom:1px solid var(--rule);
+  }
+  h3.sec .num{
+    color:var(--indigo);font-weight:800;margin-right:.55em;
+    font-variant-numeric:tabular-nums;
+  }
+  h4{
+    font-family:"Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16.5px;font-weight:700;color:var(--indigo);
+    margin:32px 0 10px;
+  }
+  h4::before{content:"▍";color:var(--cinnabar);margin-right:6px;font-size:14px;}
+  /* ---------- 正文 ---------- */
+  p{margin:0 0 14px;text-align:justify;}
+  strong{font-weight:700;color:#111;}
+  em{font-style:normal;background:linear-gradient(transparent 62%,rgba(168,50,42,.16) 62%);}
+  .term{font-family:"Source Han Sans SC","PingFang SC",sans-serif;font-size:15px;color:var(--ink-2);}
+  .en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--ink-3);font-size:.94em;}
+  ul,ol{margin:0 0 16px;padding-left:1.5em;}
+  li{margin:0 0 7px;text-align:justify;}
+  li::marker{color:var(--indigo);}
+  code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.9em;background:#f0eee8;padding:1px 5px;border-radius:3px;}
+  /* ---------- 公式 ---------- */
+  .eq{
+    margin:20px 0;padding:6px 0;text-align:center;
+    overflow-x:auto;overflow-y:hidden;
+  }
+  .eq.tight{margin:12px 0;}
+  .eq .tag{
+    float:right;font-family:Georgia,serif;font-size:14px;color:var(--ink-3);
+    margin-top:14px;
+  }
+  /* ---------- 盒子 ---------- */
+  .box{
+    margin:24px 0;padding:18px 22px;border-radius:2px;
+    font-size:15.2px;line-height:1.8;
+  }
+  .box .bt{
+    font-family:"Source Han Sans SC","PingFang SC",sans-serif;
+    font-weight:700;font-size:13.5px;letter-spacing:.06em;
+    display:block;margin-bottom:8px;
+  }
+  .box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0;}
+  .box.expand{background:var(--indigo-l);border-left:3px solid var(--indigo);}
+  .box.expand .bt{color:var(--indigo);}
+  .box.warn{background:var(--cinnabar-l);border-left:3px solid var(--cinnabar);}
+  .box.warn .bt{color:var(--cinnabar);}
+  .box.view{background:var(--amber-l);border-left:3px solid var(--amber);}
+  .box.view .bt{color:var(--amber);}
+  .box.demo{background:var(--jade-l);border-left:3px solid var(--jade);}
+  .box.demo .bt{color:var(--jade);}
+  .box .src{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-3);font-family:"Source Han Sans SC",sans-serif;}
+  /* ---------- 表格 ---------- */
+  table{
+    width:100%;border-collapse:collapse;margin:22px 0;font-size:14.6px;
+    font-family:"Source Han Sans SC","PingFang SC",sans-serif;
+  }
+  caption{
+    caption-side:top;text-align:left;font-size:13px;color:var(--ink-3);
+    padding-bottom:8px;letter-spacing:.04em;
+  }
+  th{
+    text-align:left;font-weight:700;color:#fff;background:var(--indigo);
+    padding:9px 12px;border:none;font-size:13.5px;letter-spacing:.02em;
+  }
+  td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;}
+  tbody tr:nth-child(even){background:#f4f2ec;}
+  /* ---------- 目录 ---------- */
+  .toc{margin:20px 0 0;}
+  .toc .ch{
+    font-family:"Source Han Sans SC","PingFang SC",sans-serif;
+    font-size:15px;padding:7px 0;border-bottom:1px dotted var(--rule);
+    display:flex;justify-content:space-between;gap:14px;
+  }
+  .toc .ch .n{color:var(--cinnabar);font-weight:700;margin-right:.7em;}
+  .toc .ch .pg{color:var(--ink-3);font-size:13px;white-space:nowrap;}
+  /* ---------- 引文 ---------- */
+  blockquote{
+    margin:26px 0;padding:4px 0 4px 22px;border-left:2px solid var(--cinnabar);
+    color:var(--ink-2);font-size:15.5px;
+  }
+  blockquote cite{display:block;margin-top:8px;font-size:13px;color:var(--ink-3);font-style:normal;}
+  /* ---------- 分隔 ---------- */
+  .aster{text-align:center;color:var(--rule);letter-spacing:1em;margin:38px 0;font-size:14px;}
+  /* ---------- 首字/摘要 ---------- */
+  .lede{
+    font-size:16.5px;color:var(--ink-2);line-height:1.95;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:20px 0;margin:0 0 40px;
+  }
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;font-size:10.5pt;line-height:1.72;}
+    .page{box-shadow:none;max-width:none;padding:0;margin:0;}
+    h2.part{margin-top:0;page-break-before:always;}
+    h2.part:first-of-type{page-break-before:auto;}
+    h3.sec,h4{page-break-after:avoid;}
+    .box,.eq,table,blockquote{page-break-inside:avoid;}
+    .cover{min-height:auto;page-break-after:always;}
+    @page{size:A4;margin:20mm 18mm;}
+  }
+  @media (max-width:720px){
+    .page{padding:32px 20px 60px;}
+    .cover h1{font-size:30px;}
+    body{font-size:15.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============ 封面 ============ -->
+<header class="cover">
+  <div class="kicker">Great Bay University · 物理原理 I</div>
+  <h1>时空的重建<br><span class="thin">与量子的黎明</span></h1>
+  <p class="sub">第八章《狭义相对论》I–II 与 第九章《量子力学的前期探索》<br>
+  <em>线性讲义</em> · 全课件覆盖 · 中文重述 · 拓展与多维视角</p>
+  <div class="meta">
+    <b>课程</b>　物理原理 I（School of Physical Sciences）<br>
+    <b>授课</b>　赵金奎、程俊青、陈建琪<br>
+    <b>对应课件</b>　Special Relativity Ⅰ（2026/11/5）· Special Relativity Ⅱ（2026/11/12）· Early Explorations in Quantum Mechanics（2026/11/19）<br>
+    <b>用法</b>　按序号顺读；方框为分层内容——蓝=硬核拓展，红=常见误区，黄=多维视角，绿=例题
+  </div>
+</header>
+
+<!-- ============ 导读 ============ -->
+<h2 class="part">Lecture 0 · 导读</h2>
+<h3 class="parttitle">一条线，两次断裂</h3>
+<div class="partline"></div>
+
+<p class="lede">十九世纪末的物理学有一座看起来完工的大厦：牛顿力学管机械运动，麦克斯韦方程组管电磁现象，波动光学管光的传播，热力学与统计物理管热运动。四根柱子，各管一片。而这座大厦的地基只有一句话——<strong>时空是绝对的舞台，能量是连续的流水</strong>。这三份课件讲的，就是这两句话如何在二十年里被先后撬开。</p>
+
+<p>先把主线摊开，你读后面每一节都可以挂回这条线上：</p>
+
+<ol>
+<li><strong>裂缝一（时空侧）</strong>：麦克斯韦方程组给出光速 \(c=1/\sqrt{\varepsilon_0\mu_0}\)，是一个<em>只由真空性质决定</em>的常数，不含“相对于谁”的信息。但伽利略速度叠加说，速度必须相对于某个参考系才有意义。要么麦克斯韦方程只在某个特殊参考系（“以太”）里成立，要么速度叠加本身错了。迈克耳孙–莫雷实验给出了判决：两条都错，<strong>光速对所有惯性系都一样</strong>。</li>
+<li><strong>重建（第八章上）</strong>：爱因斯坦不修补以太，而是把“光速不变”和“相对性原理”一起抬成公设，代价是放弃绝对的同时性。同时性一垮，时间膨胀、长度收缩、洛伦兹变换全部是它的推论，而不是三条独立的新定律。<strong>运动学部分的核心动作只有一个：把“同时”从绝对事实降格为观察者的约定。</strong></li>
+<li><strong>延伸（第八章下）</strong>：运动学改完，动力学必须跟着改，否则动量守恒会在不同惯性系里自相矛盾。于是质量变成速度的函数 \(m=\gamma m_0\)，能量与质量等价 \(E=mc^2\)。这一讲最漂亮的地方是：\(E=mc^2\) <em>不是</em>额外假设，而是“动量守恒 + 洛伦兹变换”逼出来的必然结果。</li>
+<li><strong>裂缝二（能量侧）</strong>：黑体辐射的谱线分布，瑞利–金斯公式在长波端对、短波端发散到无穷（“紫外灾难”），维恩公式反过来。普朗克为了凑出实验曲线，被迫假设谐振子能量只能取 \(h\nu\) 的整数倍——他本人称之为“绝望之举”。这是<strong>能量连续性</strong>的第一道裂缝。</li>
+<li><strong>量子化蔓延（第九章）</strong>：爱因斯坦把能量子用在光上（光电效应），康普顿把它用在动量上（X 射线散射），玻尔把它用在原子内部（定态与跃迁）。三步走完，“能量量子化”从黑体腔壁上的一个数学技巧，变成了微观世界的普遍语法。第九章结束在旧量子论的边界上——它能算对氢原子，算不对氦原子。</li>
+</ol>
+
+<div class="box view">
+<span class="bt">多维视角 · 为什么把这三讲放在一起读</span>
+<p>教材顺序容易让人以为相对论和量子论是两个不相干的革命。其实它们是<strong>同一场革命的两个方向</strong>：相对论拆掉的是“绝对时空”这个先验框架，量子论拆掉的是“连续可观测量”这个先验框架。两者共同的哲学动作是——<em>把经典物理里被当成“世界的属性”的东西，重新识别为“观察者与世界的相互作用的结果”</em>。同时性依赖参考系，能量取值依赖测量方式，本质上是一回事。而这个共同动作，最终在 1925–1927 年的量子力学形式体系里被彻底制度化。</p>
+</div>
+
+<h4>本讲义的结构</h4>
+<table>
+<caption>表 0-1　章节与课件对应关系</caption>
+<thead><tr><th style="width:22%">篇</th><th style="width:40%">内容</th><th>对应课件页</th></tr></thead>
+<tbody>
+<tr><td>第一篇</td><td>狭义相对论（上）：伽利略变换、以太与 M–M 实验、两条公设、同时性、时间膨胀、双生子、长度收缩、闵氏时空、Terrell 旋转、洛伦兹变换</td><td>SR Ⅰ，p.3–62</td></tr>
+<tr><td>第二篇</td><td>狭义相对论（下）：Δ 形式、极限速度、速度变换、相对论质量与动量、相对论能量、质能关系、核能、动量–能量关系、不变量</td><td>SR Ⅱ，p.3–58 及附录 p.78–83</td></tr>
+<tr><td>第三篇</td><td>量子力学前期探索：热辐射与黑体、斯特藩–玻尔兹曼、维恩位移、瑞利–金斯与紫外灾难、普朗克公式、光量子、光电效应、康普顿效应、氢光谱与玻尔模型</td><td>Q，p.6–51</td></tr>
+<tr><td>第四篇</td><td>合观：两条革命线索的关系、六种视角重看、旧量子论的边界</td><td>综合</td></tr>
+<tr><td>附录</td><td>常量与换算表、公式速查、30 题自检</td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="box warn">
+<span class="bt">符号与约定（全篇统一，先记这一次）</span>
+<ul style="margin-bottom:0">
+<li>\(c=299\,792\,458\ \mathrm{m/s}\approx 3.00\times10^{8}\ \mathrm{m/s}\)（真空光速，精确值，用于定义“米”）。</li>
+<li>\(\beta\equiv u/c\)（或 \(v/c\)），\(\gamma\equiv 1/\sqrt{1-\beta^{2}}\)（洛伦兹因子）。</li>
+<li>带撇系 \(S'\) 相对不带撇系 \(S\) 沿 \(+x\) 方向以速率 \(u\)（速度变换一节也用 \(v\) 表示粒子速度、\(u\) 表示系间速度，按课件习惯）运动；\(t=t'=0\) 时两原点重合。</li>
+<li>\(m_0\)：静质量（rest mass）；\(m=\gamma m_0\)：相对论质量。本讲义保留“相对论质量”这一历史写法以对应课件，但在拓展框中会说明现代习惯只用 \(m_0\) 并把 \(\gamma\) 归入四维动量。</li>
+<li>“固有时”（proper time）记 \(\Delta t_0\) 或 \(\Delta\tau\)；“固有长度”（proper length）记 \(L_0\)。</li>
+</ul>
+</div>
+
+<!-- ============ 目录 ============ -->
+<h4>目录</h4>
+<div class="toc">
+  <div class="ch"><span><span class="n">01</span>伽利略变换与绝对时空</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">02</span>以太、迈克耳孙–莫雷实验与三重否定</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">03</span>两条公设与 1905 奇迹年</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">04</span>同时性的相对性</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">05</span>时间膨胀：光钟、固有时与三个实验</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">06</span>双生子佯谬的三种解法</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">07</span>长度收缩与 μ 子的“两面一体”</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">08</span>闵可夫斯基时空：事件、世界线、光锥</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">09</span>运动物体“看起来”什么样：Terrell 旋转</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">10</span>洛伦兹变换的推导与低速极限</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">11</span>两种时空观对照与理论的层级</span><span class="pg">第一篇</span></div>
+  <div class="ch"><span><span class="n">12</span>Δ 形式与三条推论作为特例</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">13</span>光速是极限速度</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">14</span>相对论速度变换</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">15</span>相对论质量与动量</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">16</span>相对论能量与质能关系</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">17</span>核能：质量亏损的算术</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">18</span>动量–能量关系与三个极限</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">19</span>相对论的影响与不变量</span><span class="pg">第二篇</span></div>
+  <div class="ch"><span><span class="n">20</span>经典物理的版图与两朵乌云</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">21</span>热辐射与黑体</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">22</span>两条黑体定律：斯特藩–玻尔兹曼与维恩位移</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">23</span>瑞利–金斯、维恩与紫外灾难</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">24</span>普朗克公式与能量量子化</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">25</span>光的波粒二象性</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">26</span>光电效应：三条经典预言全错</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">27</span>康普顿效应：光子动量的判决性证据</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">28</span>氢原子光谱与玻尔模型</span><span class="pg">第三篇</span></div>
+  <div class="ch"><span><span class="n">29</span>旧量子论的成就与边界</span><span class="pg">第四篇</span></div>
+  <div class="ch"><span><span class="n">30</span>六种视角重看这三讲</span><span class="pg">第四篇</span></div>
+  <div class="ch"><span><span class="n">A–C</span>常量表 · 公式速查 · 自检 30 题</span><span class="pg">附录</span></div>
+</div>
+
+<!-- ================= 第一篇 ================= -->
+<h2 class="part">Part I · Special Relativity Ⅰ</h2>
+<h3 class="parttitle">第一篇　时空的重建</h3>
+<div class="partline"></div>
+
+<p class="lede">这一篇只做一件事：把“同时”从绝对事实降格为观察者的约定，然后看着整座经典运动学的大厦在原地坍塌又原地重建。请特别注意每一步的<strong>逻辑顺序</strong>——公设 → 同时性相对 → 时间膨胀 → 长度收缩 → 洛伦兹变换。课本上它们是并列的“几个效应”，实际上它们是<em>一条单向的因果链</em>。</p>
+
+<h3 class="sec"><span class="num">01</span>伽利略变换与绝对时空</h3>
+
+<h4>1.1　运动的描述依赖参考系</h4>
+<p>一个人在匀速航行的船上竖直向上跳，落回原点；岸上的人看到他的轨迹是一条抛物线。谁对？都对。运动学量的数值依赖参考系的选择，这是力学最早的教学内容，也是全篇的起点。</p>
+
+<p>最常见的例子是渡河。船相对于水的速度 \(\mathbf{v}_{\text{船-水}}\)，水相对于岸的速度 \(\mathbf{v}_{\text{水-岸}}\)，则船相对于岸</p>
+
+<div class="eq">$$\mathbf{v}_{\text{船-岸}}=\mathbf{v}_{\text{船-水}}+\mathbf{v}_{\text{水-岸}}$$</div>
+
+<p>这个式子在日常生活中从未出过错，以至于我们把它当成了“速度的本性”。它其实是<strong>伽利略变换的推论</strong>，而伽利略变换本身是一个关于时空结构的<em>假设</em>。</p>
+
+<h4>1.2　伽利略变换</h4>
+<p>设惯性系 \(S'\) 相对 \(S\) 沿 \(x\) 轴以速度 \(u\) 运动，\(t=t'=0\) 时两原点重合。同一事件 \(P\) 在两系中的坐标满足</p>
+
+<div class="eq">$$x'=x-ut,\qquad y'=y,\qquad z'=z,\qquad t'=t$$</div>
+
+<p>对 \(x'=x-ut\) 两边求导，得到速度叠加</p>
+
+<div class="eq">$$v'_x=v_x-u,\qquad v'_y=v_y,\qquad v'_z=v_z$$</div>
+
+<p>请盯住第四式 \(t'=t\)。它不是“时间的变换公式”，而是<strong>一条宣言</strong>：时间与参考系的运动状态无关，全宇宙共用一只钟。整座经典大厦的重量都压在这一行上。</p>
+
+<h4>1.3　绝对时空观</h4>
+<p>牛顿在《自然哲学的数学原理》中把这一点说得毫无保留：</p>
+
+<blockquote>
+<p><strong>绝对空间</strong>：就其本性而言，与任何外界事物无关，永远保持相同和静止。<br>
+<strong>绝对时间</strong>：就其本性而言，与任何外界事物无关，均匀地流逝。</p>
+<cite>—— 牛顿《Philosophiæ Naturalis Principia Mathematica》（1687）</cite>
+</blockquote>
+
+<p>用现代语言说：空间是一个<strong>刚性舞台</strong>，事件在上面发生；时间是一条<strong>均匀流动的河</strong>，全宇宙同步。二者彼此独立，谁也不影响谁。这个图景如此符合直觉，以至于 200 年里没人觉得它需要证明。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 伽利略变换的群结构</span>
+<p>把 \((x,y,z,t)\) 看成四维向量，伽利略变换可以写成矩阵：</p>
+<div class="eq tight">$$\begin{pmatrix}x'\\y'\\z'\\t'\end{pmatrix}=\begin{pmatrix}1&0&0&-u\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\z\\t\end{pmatrix}$$</div>
+<p>注意右下角那个 \(1\)：时间分量完全不被空间分量混合。这在数学上意味着伽利略群是<strong>时空的直积</strong> \(\mathbb{R}^3\times\mathbb{R}\)，而洛伦兹群是<strong>时空的混合</strong>。物理学上还有一个更锋利的判据：伽利略群可以从洛伦兹群取 \(c\to\infty\) 极限得到。也就是说，<em>经典力学是“光速无穷大”这一近似下的相对论</em>。这句话在第二篇算动能时会变成 \(E_k\approx\frac12 m v^2\)，在第四章会变成“牛顿引力是广义相对论的弱场近似”。整个物理学的层级结构，就是一连串 \(c\to\infty\)、\(\hbar\to0\)、\(G\to0\) 的极限。</p>
+</div>
+
+<h4>1.4　惯性系与相对性原理</h4>
+<p><strong>惯性系</strong>（inertial frame）：若物体所受合力为零，则该物体保持静止或匀速直线运动——这样的参考系叫惯性系。等价地：<em>相对于一个惯性系作匀速直线运动的参考系，也是惯性系</em>。研究地面物体的运动时，我们通常默认地球是惯性系。</p>
+
+<p><strong>牛顿力学中的相对性原理</strong>：一切惯性系中，物理定律相同。</p>
+
+<p>这个原理有一个极好的操作性版本。课件里举了飞机的例子：</p>
+
+<ul>
+<li>飞机气流颠簸上下起伏时，你能“感觉到”自己在动——因为这时是<strong>加速参考系</strong>，加速度产生可观测效应（后背被推、杯子里的水倾斜）。</li>
+<li>飞机平稳匀速飞行时，你<strong>失去</strong>了运动感——因为在惯性系内部，任何力学实验都无法告诉你“我是否在运动”。</li>
+</ul>
+
+<p>这里藏着相对性原理的真正含义：它不是说“运动是幻觉”，而是说<strong>“匀速直线运动”这个状态本身没有绝对标签</strong>。你只能谈两个惯性系之间的<em>相对</em>速度，不能谈某个惯性系的“绝对速度”。</p>
+
+<h4>1.5　绝对惯性系存在吗？</h4>
+<p>定义惯性系似乎很简单：不加速的参考系。可是往下追问就麻烦了：</p>
+
+<ul>
+<li>地球在自转（赤道线速度约 \(465\ \mathrm{m/s}\)），又有公转（约 \(30\ \mathrm{km/s}\)），相对太阳有加速度；</li>
+<li>太阳本身绕银河系中心运动（约 \(220\ \mathrm{km/s}\)），相对其他恒星有加速度；</li>
+<li>银河系在本星系群中也在运动……</li>
+</ul>
+
+<p>于是问题变成：<strong>能不能找到一个“绝对不动”的惯性系，作为一切运动的最终基准？</strong> 这个问题在 19 世纪末不再是哲学思辨，因为麦克斯韦方程组给了它一个尖锐的物理形式。</p>
+
+<div class="box warn">
+<span class="bt">常见误区 · “相对性原理”不等于“相对主义”</span>
+<p>初学者常把相对论误读为“一切皆相对、没有客观事实”。恰恰相反：相对论的核心是<strong>寻找不变量</strong>。参考系一换，同时性变了、长度变了、时间间隔变了，但<em>时空间隔 \(s^2=c^2\Delta t^2-\Delta r^2\) 不变</em>，<em>光速 \(c\) 不变</em>，<em>静止质量 \(m_0\) 不变</em>。相对论的力量正来自“哪些量会变、哪些量绝不变”的严格区分。第二篇第 19 节会专门讲不变量，那是这一整套理论真正的骨架。</p>
+</div>
+
+<h3 class="sec"><span class="num">02</span>以太、迈克耳孙–莫雷实验与三重否定</h3>
+
+<h4>2.1　麦克斯韦方程组埋下的炸弹</h4>
+<p>19 世纪，麦克斯韦方程组统一了电、磁、光，并给出电磁波在真空中的传播速度</p>
+
+<div class="eq">$$c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}\approx 2.998\times10^{8}\ \mathrm{m/s}$$</div>
+
+<p>问题出在这个式子的<strong>形式</strong>上：\(c\) 只由真空的介电常数和磁导率决定，式子里<em>没有任何“相对于谁”的标记</em>。而按伽利略变换，任何速度都必须相对于某个参考系；换一个参考系，速度应当变成 \(c\pm u\)。两者不可能同时为真。</p>
+
+<p>当时的物理学家给出了一个自然的解决方案：既然声速相对于空气是常数，光速相对于<strong>以太</strong>（ether）也应该是常数。以太就是那个“绝对参考系”。</p>
+
+<h4>2.2　以太的三条属性——以及它们为什么互相打架</h4>
+<table>
+<caption>表 1-1　以太假说要求的属性</caption>
+<thead><tr><th style="width:26%">属性</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td><strong>无处不在</strong></td><td>充满整个宇宙，包括真空和物质内部——否则光无法在真空中传播，也无法穿过玻璃。</td></tr>
+<tr><td><strong>绝对静止</strong></td><td>充当宇宙的“绝对参考系”，光速 \(c\) 只相对于它成立。</td></tr>
+<tr><td><strong>极高刚性 + 极低密度</strong></td><td>光速极高 \(\Rightarrow\) 介质必须极“硬”（横波速度 \(v=\sqrt{G/\rho}\)）；但行星穿行其中毫无阻力 \(\Rightarrow\) 密度必须近乎为零。二者在同一介质上几乎不可能共存。</td></tr>
+</tbody>
+</table>
+
+<p>第三条已经是一个危险信号：为了同时满足“光速大”和“不阻挡行星”，以太必须是一种密度接近零、刚度接近无穷的怪东西。这在物理上不是不可能，但极不优雅。</p>
+
+<h4>2.3　测量思路：用光速的各向异性找以太</h4>
+<p>如果地球相对以太以速度 \(u\) 运动，那么地面上测得的光速应当随方向变化：顺着以太风的方向是 \(c-u\)，逆着是 \(c+u\)，垂直方向是 \(\sqrt{c^2-u^2}\)。所以只要在不同时刻、不同方向上精测光速，就能判断以太是否相对地球运动、以及运动速度多大。</p>
+
+<h4>2.4　迈克耳孙–莫雷实验（1887）</h4>
+<p>整套光学系统安装在一块约 \(1.5\ \mathrm{m}\times1.5\ \mathrm{m}\times0.3\ \mathrm{m}\) 的巨大石板上，石板浮于水银槽中以隔离地面振动；光路通过多次反射把有效臂长扩展到约 \(11\ \mathrm{m}\)。实验测量“沿以太风方向”与“垂直方向”的光速差，然后把干涉仪<strong>整体旋转 90°</strong>，让两条光路互换角色——这样任何系统误差都会以相反方向重现，可以被扣掉。</p>
+
+<p>经典预期：设臂长 \(L\)，以太风速 \(u\)，则两束光往返时间差</p>
+
+<div class="eq">$$\Delta t=\frac{2L}{c}\cdot\frac{u^{2}}{c^{2}}=\frac{2L}{c}\beta^{2}$$</div>
+
+<p>对应条纹移动数 \(\Delta N=\dfrac{2L}{\lambda}\beta^{2}\)。取 \(L\approx11\ \mathrm{m}\)、\(\lambda\approx500\ \mathrm{nm}\)、地球公转速度给出 \(\beta\approx10^{-4}\)，得 \(\Delta N\approx0.4\) 条。当时干涉仪的灵敏度可以分辨 \(0.01\) 条。</p>
+
+<p><strong>实验结果：条纹移动小于 0.01 条，即几乎为零。</strong></p>
+
+<h4>2.5　一个零结果，三重否定</h4>
+<div class="box warn">
+<span class="bt">核心结论 · M–M 实验同时否定了三种东西</span>
+<ol style="margin-bottom:0">
+<li><strong>否定了“以太绝对静止”</strong>：如果以太静止而地球在动，就必然出现光速各向异性（anisotropy）与条纹移动。实测没有，说明这个假设不成立。</li>
+<li><strong>否定了伽利略变换</strong>：按速度叠加，水平与垂直方向的光速必然不同，条纹移动必然大于零。实测没有，说明速度叠加对光不成立。</li>
+<li><strong>确立了光速的各向同性</strong>：光在一切传播方向上的速度相同，且与地球的运动无关。</li>
+</ol>
+</div>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 为什么这是“二阶”实验，以及为什么它仍然致命</span>
+<p>注意 \(\Delta t\propto\beta^{2}\)——这是<strong>二阶效应</strong>，因为光往返一次的路径差在一阶上相互抵消（顺风去、逆风回；垂直方向走斜边）。历史上确实有人（如洛伦兹、斐兹杰惹）提出“物体沿运动方向收缩一个因子 \(\sqrt{1-\beta^2}\)”，恰好把 \(\beta^2\) 项抵消掉，从而“拯救”以太。这个补丁在数学上就是洛伦兹变换的雏形。</p>
+<p>但它是一个<em>事后凑出来的动力学假设</em>：为什么所有物体（包括刻尺的原子间距、干涉仪的钢板）都恰好按同一因子收缩？没有理由。爱因斯坦的做法相反——他不解释“为什么测不到”，而是宣布“测不到”就是<strong>原理</strong>：光速不变，不许问为什么。这就是原理型理论与构造型理论的区别，也是相对论能被推广到整个物理学的根本原因。</p>
+</div>
+
+<h3 class="sec"><span class="num">03</span>两条公设与 1905 奇迹年</h3>
+
+<h4>3.1　第一公设：光速不变原理</h4>
+<p>真空中光速在不同惯性参考系中相同：</p>
+<div class="eq">$$c=299\,792\,458\ \mathrm{m/s}\approx3\times10^{8}\ \mathrm{m/s}$$</div>
+<p>含义是：光速与<strong>观察者的运动状态无关</strong>，也与<strong>光源的运动状态无关</strong>。这与“声速相对于空气是常数，但相对于奔跑的人是 \(c_{\text{声}}\pm v\)”形成尖锐对比。科学家用各种精密技术测量光速，结果都不与这一原理冲突。</p>
+
+<h4>3.2　第二公设：相对性原理</h4>
+<p>一切物理定律在一切惯性系中相同。</p>
+
+<p>这句话要读得准确：<em>描述物理现象所用的物理量可以随惯性系而变，但它们所服从的物理定律不变</em>。所以“运动的描述只有相对意义，绝对静止的参考系不存在”。第二公设其实是从牛顿力学继承来的，爱因斯坦的贡献是把它的适用范围从“力学定律”扩大到“<strong>一切</strong>物理定律”——包括电磁学。</p>
+
+<div class="box view">
+<span class="bt">多维视角 · 两条公设其实是一对“矛盾”</span>
+<p>初学者常以为两条公设是和谐互补的。其实它们表面上直接冲突：相对性原理说“一切匀速运动都是相对的，没有特殊参考系”；光速不变说“存在一个特殊的速度，对所有参考系都一样”。这两句话放在经典运动学框架里是逻辑矛盾。</p>
+<p>爱因斯坦的解法不是调和，而是<strong>换掉运动学</strong>：既然两条公设都不许动，那就动“时间和空间”——具体说，动 \(t'=t\) 这一条。这是物理学史上最著名的一次“改公设不如改常识”。而后果是：整座伽利略运动学被替换，但牛顿定律在低速下重新浮现（对应原理）。</p>
+</div>
+
+<h4>3.3　1905：奇迹年（Annus Mirabilis）</h4>
+<p>1905 年，26 岁的爱因斯坦在瑞士专利局任三级技术员，一年内发表四篇论文，每一篇都足以改变一个学科：</p>
+
+<table>
+<caption>表 1-2　1905 年四篇论文</caption>
+<thead><tr><th style="width:40%">标题</th><th style="width:20%">领域</th><th>意义</th></tr></thead>
+<tbody>
+<tr><td>《关于光的产生和转化的一个启发性观点》</td><td>光电效应</td><td>提出能量只能以离散份额交换，解决了一个悬而未决的难题——<strong>这是量子论真正的起点</strong>。</td></tr>
+<tr><td>《热的分子运动论所要求的静止液体中悬浮小粒子的运动》</td><td>布朗运动</td><td>为原子论提供经验证据，使统计物理得以应用。</td></tr>
+<tr><td>《论动体的电动力学》</td><td>狭义相对论</td><td>通过修改力学，使麦克斯韦电磁理论与力学定律相容。</td></tr>
+<tr><td>《物体的惯性同它所含的能量有关吗？》</td><td>质能等价</td><td>\(E=mc^2\)，存在“静能”，核能的理论基础。</td></tr>
+</tbody>
+</table>
+
+<p>请注意第三、四篇的关系：第四篇是第三篇的<strong>推论</strong>，只用了不到三页。第二篇会看到，\(E=mc^2\) 确实是相对论运动学的必然产物，不是附加假设。</p>
+
+<blockquote>
+<p>相对性（relativity）这个词的发明者并不是爱因斯坦，而是庞加莱。庞加莱在 1904 年的演讲《新世纪的物理学》中说：“根据相对性原则，物理现象的规律应该是同样的，无论是对于固定不动的观察者，或是对于作匀速运动的观察者。这样我们不能，也不可能，辨别我们是否正处于这样一个运动状态。”这段话不仅介绍了相对性概念，而且显示出异常的哲学洞察力。然而，庞加莱没有完全理解这段话在物理上的意义：同一演讲的后几段证明他没有抓住<strong>同时性的相对性</strong>这个关键性、革命性的思想。</p>
+<p>爱因斯坦也不是首位写下伟大变换公式的人：洛伦兹曾写出这个公式，所以当时以洛伦兹命名，现在仍然是这样。可是洛伦兹也没能抓住同时性的相对性这个革命性思想。1915 年他写道：“我失败的主要原因是我死守一个观念：只有变量 \(t\) 才能作为真正的时间，而我的当地时间 \(t'\) 仅能作为辅助的数学量。”</p>
+<p>这就是说，<strong>洛伦兹有数学，但没有物理学；庞加莱有哲学，但也没有物理学</strong>。正是 26 岁的爱因斯坦敢于质疑人类关于时间的原始观念，坚持同时性是相对的，才能打开通向微观世界的新物理之门。</p>
+<cite>—— 杨振宁《爱因斯坦的机遇与眼光》（课件“推荐阅读”）</cite>
+</blockquote>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · “狭义”是什么意思</span>
+<p>“狭义”（special）指<strong>只对惯性系成立</strong>。为什么只能是惯性系？因为一旦允许加速系，就会牵扯到引力（等效原理），需要整套张量分析——那是 1915 年的广义相对论。另一个技术原因是：在非惯性系中，“刚性的坐标格”无法全局定义，光速不变也要重新表述为“局部成立”。</p>
+<p>还要注意一个常被忽略的事实：狭义相对论并<em>不</em>排斥加速运动。加速粒子的瞬时静止系仍然是惯性系，你可以在每一瞬间用它来定义速度、动量。双生子佯谬里的旅行者就是这样处理的——第 06 节会讲。</p>
+</div>
+
+<h3 class="sec"><span class="num">04</span>同时性的相对性</h3>
+
+<p>这是全篇的<strong>枢纽</strong>。其余一切效应（时间膨胀、长度收缩、双生子、速度变换上限）都是它的下游产物。如果只能记住一个概念，就记这个。</p>
+
+<h4>4.1　列车–闪电思想实验</h4>
+<p>一列火车以速度 \(v\) 通过站台。某时刻两道闪电同时击中车头与车尾（这是“地面系认为同时”的两个事件）。车厢正中央有一位乘客，站台正中央有一位观察者。两人都在闪电的光到达自己时“看到”了它。</p>
+
+<ul>
+<li><strong>站台观察者（地面系 \(S\)）</strong>：两束光走过的距离相等，光速相同，所以同时到达中央 \(\Rightarrow\) 两事件<strong>同时</strong>。</li>
+<li><strong>车内乘客（车厢系 \(S'\)）</strong>：在光传播的这段时间里，车头向前跑了、车尾向后跑了，所以前方光要多走一段、后方光要少走一段 \(\Rightarrow\) 后方光先到 \(\Rightarrow\) 车尾那道闪电<strong>先发生</strong>。</li>
+</ul>
+
+<p>两人都没有错，仪器也没有坏。差别在于：<strong>“同时”这件事本身依赖于参考系</strong>。这不是“看起来”的错觉，而是扣除光传播时间之后仍然存在的、关于“事件何时发生”的判定分歧。</p>
+
+<h4>4.2　同时性的操作性定义</h4>
+<p>要说清“两地同时”，必须给出操作定义。爱因斯坦的定义是：在 \(A\) 点 \(t_1\) 发出光信号，经 \(B\) 点反射回 \(A\) 点于 \(t_2\) 收到；则 \(B\) 点那只钟在光到达时的读数应调为</p>
+
+<div class="eq">$$t_B=\frac{t_1+t_2}{2}$$</div>
+
+<p>即“取光往返的中点”。这个定义<strong>预设了光速各向同性</strong>——而这正是第一条公设。所以“同时”不是天赐的直觉，而是用光信号校准出来的人为约定。一旦承认这一点，同时性的相对性就不再奇怪：不同惯性系用不同的光钟网络来校准，当然会得到不同的“同时面”。</p>
+
+<h4>4.3　定量表达</h4>
+<p>由洛伦兹变换的 \(\Delta\) 形式（第 12 节），设两事件在 \(S'\) 系中同时（\(\Delta t'=0\)）但不同地（\(\Delta x'\neq0\)），则在 \(S\) 系中</p>
+
+<div class="eq">$$\Delta t=\gamma\left(\Delta t'+\frac{u}{c^{2}}\Delta x'\right)=\gamma\frac{u}{c^{2}}\Delta x'\neq0$$</div>
+
+<p>这就是“空间间隔保证时间间隔”：<strong>两个在不同地点同时发生的事件，在任何相对运动的参考系中都不同时</strong>。注意 \(\Delta t\) 的符号由 \(\Delta x'\) 的符号决定——这正是列车实验中“车尾先、车头后”的数学来源。</p>
+
+<div class="box warn">
+<span class="bt">常见误区 · 三个必须避免的说法</span>
+<ol style="margin-bottom:0">
+<li><strong>错：“同时性相对是因为光传到眼睛需要时间，有延迟。”</strong><br>延迟是<em>观测</em>问题，谁都会扣掉。同时性的相对性是扣掉延迟之后<strong>坐标系本身不同</strong>造成的。哪怕你用遍布全空间的同步钟网去记录，结论也一样。</li>
+<li><strong>错：“所以谁先谁后没有客观答案，怎么说都行。”</strong><br>只有当两事件<strong>类空分离</strong>（\(c^2\Delta t^2-\Delta r^2\lt0\)，即光来不及从一处到另一处）时，先后次序才可以被参考系颠倒。若两事件有<strong>因果联系</strong>（类时分离），先后次序在<em>一切</em>惯性系中都相同——否则因果律就崩了。这一点第 08 节和第 12 节的例题会严格证明。</li>
+<li><strong>错：“车里的乘客看到的光速是 \(c+v\)。”</strong><br>不会。光速对所有惯性系都是 \(c\)。正是为了保住这一点，时间与空间才必须“让步”。</li>
+</ol>
+</div>
+
+<h3 class="sec"><span class="num">05</span>时间膨胀：光钟、固有时与三个实验</h3>
+
+<h4>5.1　光钟推导</h4>
+<p>最简单的钟不需要齿轮，只需要两面镜子之间来回弹跳的一束光。设两镜间距 \(h\)，光在<strong>静止系</strong> \(S'\) 中往返一次用时</p>
+
+<div class="eq">$$\Delta t'=\frac{2h}{c}$$</div>
+
+<p>现在从地面系 \(S\) 看这只钟：它以速度 \(v\) 横向掠过，光走的是两条斜边。往返一次，钟前进 \(v\Delta t\)，光走过 \(c\Delta t\)。对半边直角三角形用勾股定理：</p>
+
+<div class="eq">$$h^{2}+\left(\frac{v\Delta t}{2}\right)^{2}=\left(\frac{c\Delta t}{2}\right)^{2}$$</div>
+
+<p>解出 \(\Delta t\)：</p>
+
+<div class="eq">$$\Delta t=\frac{2h}{\sqrt{c^{2}-v^{2}}}=\frac{2h}{c}\cdot\frac{1}{\sqrt{1-v^{2}/c^{2}}}=\frac{\Delta t'}{\sqrt{1-\beta^{2}}}=\gamma\,\Delta t'$$</div>
+
+<p>这就是<strong>时间膨胀</strong>（time dilation）：</p>
+
+<div class="eq"><span class="tag">(5.1)</span>$$\Delta t=\gamma\,\Delta t',\qquad \gamma=\frac{1}{\sqrt{1-\beta^{2}}},\quad \beta=\frac{v}{c}$$</div>
+
+<p>关键的一步在最后：推导中<strong>只用到了“光速不变”</strong>（光在 \(S'\) 中是 \(c\)，在 \(S\) 中也是 \(c\)）。没有用到任何关于“镜子如何工作”“原子如何振动”的假设。所以这个结论与钟的构造<em>完全无关</em>——它对摆钟、原子钟、你的心跳、放射性衰变一律成立。这就是为什么它叫“时间”膨胀而不是“钟”膨胀。</p>
+
+<h4>5.2　洛伦兹因子 \(\gamma\)</h4>
+<p>\(\gamma(\beta)=1/\sqrt{1-\beta^{2}}\) 是整部相对论的“旋钮”。它的行为：</p>
+
+<ul>
+<li>\(\beta\to0\)：\(\gamma\to1\)，回到经典。展开得 \(\gamma\approx1+\frac12\beta^{2}\)，第一阶修正永远是 \(\beta^{2}\) 量级——这就是为什么相对论效应在日常生活中完全察觉不到。</li>
+<li>\(\beta=0.5\)：\(\gamma=1.15\)；\(\beta=0.9\)：\(\gamma=2.29\)；\(\beta=0.99\)：\(\gamma=7.09\)（课件原话：“以 \(0.99c\) 飞行，天上一天，地上七天”）；\(\beta=0.999\)：\(\gamma=22.4\)。</li>
+<li>\(\beta\to1\)：\(\gamma\to\infty\)。这个发散不是数学缺陷，而是<strong>物理禁令</strong>：要把有静质量的物体推到光速，需要无穷多能量。</li>
+</ul>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · \(\gamma\) 的三副面孔</span>
+<p>同一个 \(\gamma\) 在不同语境下有三种读法，混用会导致大量错误：</p>
+<ol style="margin-bottom:0">
+<li><strong>运动学</strong>：\(\gamma\) 是“两个惯性系之间的夹角”的 \(\cosh\)。设快度（rapidity）\(\phi\) 满足 \(\tanh\phi=\beta\)，则 \(\gamma=\cosh\phi\)。洛伦兹变换就是双曲旋转——这一点在第二篇的速度变换里会变得极其清楚：<em>速度叠加 = 快度相加</em>，而双曲正切永远到不了 1，所以永远超不了光速。</li>
+<li><strong>动力学</strong>：\(\gamma\) 是“能量对静能的比值”，\(E=\gamma m_0c^{2}\)。加速器里说“粒子能量 100 GeV”，意思就是 \(\gamma\approx10^{5}\)。</li>
+<li><strong>几何</strong>：\(\gamma\) 是“世界线与时间轴的夹角”带来的投影因子。时间膨胀不是钟变慢，而是<em>两只钟的世界线在时空中的“长度”不同</em>——第 08 节会给出这个图像。</li>
+</ol>
+</div>
+
+<h4>5.3　固有时：唯一“属于自己”的时间</h4>
+<p>定义：<strong>固有时</strong>（proper time）\(\Delta t_0\) 是在<em>同一地点</em>发生的两个事件之间，由<em>同一只钟</em>测得的时间间隔。上面的推导中，\(\Delta t'\) 就是固有时——因为在 \(S'\) 系里，光钟的两面镜子没有移动，两次“光打到镜子”的事件发生在同一地点。</p>
+
+<p>由 (5.1)，\(\Delta t=\gamma\Delta t_0\ge\Delta t_0\)，所以：</p>
+
+<div class="box demo">
+<span class="bt">定理 · 固有时最短</span>
+<p>在任意惯性系中测量同一对事件的时间间隔，得到的最小值就是固有时，且它由那只“跟着事件走”的钟测得。</p>
+<p>换句话说：<strong>运动的钟走得慢</strong>（moving clocks run slow）。这里“运动的钟”指的是“相对于你所选的参考系在运动的钟”。任何一只钟在自己的静止系里永远走的是固有时，永远不会觉得自己变慢——它只是“发现别人的钟慢”。</p>
+</div>
+
+<h4>5.4　三个实验证据</h4>
+
+<h4 style="font-size:15.5px">（1）哈斐勒–基廷实验（Hafele–Keating, 1971）</h4>
+<p>把铯原子钟放到飞机上，分别向东、向西绕地球飞行，落地后与地面钟比对。向东飞的飞机与地球自转同向，速率更大（相对地心），狭义相对论的时间膨胀更强，钟走得更慢；向西飞则相反。实验结果与狭义 + 广义相对论的联合预言一致，精度达到实验预期的约 10%。</p>
+
+<h4 style="font-size:15.5px">（2）GPS 卫星钟修正</h4>
+<p>GPS 卫星在约 \(14\,000\ \mathrm{km/h}\)（\(\beta\approx1.3\times10^{-5}\)）的速度上绕地运行。由 \(\gamma-1\approx\frac12\beta^{2}\approx8.4\times10^{-11}\)，一天 \(86\,400\ \mathrm{s}\) 累积</p>
+
+<div class="eq">$$\Delta t\approx 8.4\times10^{-11}\times 86\,400\ \mathrm{s}\approx 7.3\ \mu\mathrm{s}\ \text{（每天慢 7 微秒）}$$</div>
+
+<p>但这不是全部。卫星处的引力场比地面弱，按<strong>广义相对论</strong>，钟要变<em>快</em>，效应约 \(+46\ \mu\mathrm{s}/\text{天}\)，比狭义效应大得多。两者相抵，净结果是卫星钟每天<strong>快 39 微秒</strong>。若不加修正，定位误差每天累积约 \(11.4\ \mathrm{km}\)——GPS 会在一小时内彻底失效。工程师的做法是出厂前就把卫星钟的频率调低（预先把频率“拧慢”），而不是每天发补丁。</p>
+
+<div class="box view">
+<span class="bt">多维视角 · 一个每天有 30 亿人使用的相对论实验</span>
+<p>GPS 大概是人类历史上“最贵的相对论验证”：24 颗卫星、每颗载着四台原子钟，全都必须同时应用狭义与广义相对论的两项修正。这不是物理学家为了验证理论而做的实验，而是<em>工程需求逼出来的必然结果</em>。它说明：当一个理论的两项独立预言都以九位有效数字的精度命中时，它已经不再是“假说”。</p>
+<p>顺便记住这个数量级对比：狭义 −7 μs，广义 +46 μs，净 +39 μs。它告诉你——<strong>在弱引力场、低速情形下，广义相对论效应往往比狭义相对论效应更大</strong>，因为引力势的“势差”随高度线性增长，而速度效应是二阶小量。</p>
+</div>
+
+<h4 style="font-size:15.5px">（3）宇宙线 μ 子</h4>
+<p>μ 子在高空约 \(15\ \mathrm{km}\) 处产生，静质量 \(105.6\ \mathrm{MeV}/c^{2}=207\,m_e\)，通量约 \(1\ \text{个}/(\mathrm{cm^{2}\cdot min})\)，平均寿命 \(\tau=2.2\ \mu\mathrm{s}\)。以接近光速飞行，经典预期它在衰变前只走</p>
+
+<div class="eq">$$d\approx c\tau=3\times10^{8}\times2.2\times10^{-6}\approx660\ \mathrm{m}$$</div>
+
+<p>远不足以到达地面。可实际上大量 μ 子抵达海平面。相对论的解释：\(\gamma\approx28.9\)，在地面系中寿命被延长到 \(63.5\ \mu\mathrm{s}\)，能走的距离增加到约 \(19\ \mathrm{km}\)。<strong>这不是“μ 子活得更久”，而是“地面系测得的 μ 子寿命更长”</strong>——在 μ 子自己的系里，它仍然只活 2.2 μs，只是“大气层的厚度”缩成了几百米（第 07 节）。</p>
+
+<h4>5.5　“天上一天，地上一年”</h4>
+<p>中国神话里说“天上一天，地上一年”。用时间膨胀公式反解：要求 \(\gamma=365\)（地上过 365 天，天上过 1 天），则</p>
+
+<div class="eq">$$\gamma=\frac{1}{\sqrt{1-\beta^{2}}}=365\;\Longrightarrow\;1-\beta^{2}=\frac{1}{365^{2}}\;\Longrightarrow\;\beta\approx0.999996247$$</div>
+
+<div class="eq">$$v\approx0.999996247\,c\approx2.997\times10^{8}\ \mathrm{m/s}$$</div>
+
+<p>也就是说，天庭必须以光速的 99.9996247% 相对地球运动，才能实现“一天等于一年”。这个数字本身就是对相对论的一句玩笑式注脚：<strong>要逃离时间，代价是无限接近光速</strong>。</p>
+
+<div class="box warn">
+<span class="bt">常见误区 · 时间膨胀是“相互的”，为什么不是矛盾？</span>
+<p>地面系说“飞船上的钟慢了”，飞船系也说“地面的钟慢了”。两者都对，因为它们比较的<strong>不是同一对事件</strong>。</p>
+<p>要比较两只钟的快慢，必须让它们“重逢”（在同一地点比对读数），或者用同步网络传信号。而“重逢”这个动作要求至少一方掉头——掉头就是加速，加速破坏了对称性。所以在时钟重逢的场合，结论是唯一的：<strong>经历过加速的那只钟读数更小</strong>。这就是下一节双生子佯谬的全部内容。</p>
+</div>
+
+<h3 class="sec"><span class="num">06</span>双生子佯谬的三种解法</h3>
+
+<h4>6.1　佯谬的表述</h4>
+<p>Terri 留在地球，Stella 乘飞船以 \(v\) 高速飞离，若干年后掉头返回。两人重逢时谁更年轻？</p>
+
+<p>表面上两人都能用时间膨胀论证“对方更年轻”：Terri 说“Stella 在高速运动，她的钟慢”；Stella 说“地球在高速运动，Terri 的钟慢”。两个论断都符合 (5.1)，却不可能同时成立。</p>
+
+<div class="box expand">
+<span class="bt">先厘清“佯谬”这个词</span>
+<p>课件特意解释了 paradox：<em>一个表面上自相矛盾、荒谬的命题或现象，但经过深入分析和正确推理后，可以发现其背后是正确的逻辑或事实</em>。所以“佯谬”不是“理论错了”，而是“你的直觉里藏着一个未经审查的假设”。双生子佯谬里那个隐藏假设是：<strong>两个参考系是对称的</strong>。它们不对称。</p>
+</div>
+
+<h4>6.2　解法一：加速度是绝对的</h4>
+<p>Stella 的飞船必须在某点掉头才能返回地球，而<strong>掉头就是加速</strong>。相对论里，<em>速度是相对的，加速度是绝对的</em>——因为加速度产生可观测效应：坐在车里的人能明确感到“被向后推”，杯子里的水面会倾斜，弹簧秤会读数。这些效应不需要看窗外，是<strong>局域可测</strong>的。</p>
+
+<p>所以两人并不对称：Stella 感受过加速，Terri 没有。感到加速的那个人，就是重逢时更年轻的那个。（课件原话：<em>Therefore, the person who feels the acceleration will be the younger one of the two brothers.</em>）</p>
+
+<h4>6.3　解法二：闵可夫斯基图中的“同时线跳变”</h4>
+<p>这是最漂亮、也最能暴露“同时性相对”本质的解法。</p>
+
+<p>Stella 在去程中，用自己的同时线去“扫描”地球的时间。她的同时线是斜的（斜率 \(v/c^{2}\)，第 08 节会推），所以当她认为“此刻地球上是什么时候”时，得到的时刻比她自己的钟读数<em>更早</em>——她认为地球的钟走得慢。</p>
+
+<p>关键在于<strong>掉头那一刻</strong>：她的速度从 \(+v\) 突变为 \(-v\)，于是她的同时线从“向右上倾斜”瞬间翻转到“向左上倾斜”。这个翻转不是连续的——它<strong>跳过</strong>了地球时间轴上的一大段。这一跳对应的正是“地球已经过去很多年”这件事。</p>
+
+<p>回程中，她的同时线继续向前扫，仍然认为地球的钟慢。但起点已经跳到了很后面，所以累计下来，地球的总时间远大于她自己。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 用“固有时沿世界线积分”一次算完</span>
+<p>最干净的表述不需要同时线。固有时是世界线的“长度”：</p>
+<div class="eq tight">$$\Delta\tau=\int\sqrt{1-\frac{v(t)^{2}}{c^{2}}}\;dt=\int\frac{dt}{\gamma}$$</div>
+<p>Terri 的世界线是一条直线（\(v=0\)），\(\Delta\tau_{\text{Terri}}=\Delta t\)。Stella 的世界线由两段匀速直线拼成，每段 \(v\) 恒定，</p>
+<div class="eq tight">$$\Delta\tau_{\text{Stella}}=\frac{\Delta t}{\gamma}\lt\Delta t$$</div>
+<p>所以 Stella 更年轻，结论唯一，且与“谁加速”无关——只要给出世界线的形状，积分就给出答案。</p>
+<p>这里有一个反直觉的几何事实：在<strong>欧氏几何</strong>里两点之间直线最短；在<strong>闵可夫斯基几何</strong>里两点之间<em>直线最长</em>。因为 \(ds^{2}=c^{2}dt^{2}-dx^{2}\) 里空间项带负号，“绕路”（在空间里多走）反而让 \(ds\) 变小。惯性运动是“最长固有时”的运动——这正是最小作用量原理在时空几何中的对应物。</p>
+</div>
+
+<h4>6.4　解法三：广义相对论的视角（补充）</h4>
+<p>如果把 Stella 的加速段也用等效原理处理，她会在掉头期间感到一个“等效引力场”，方向指向地球。在这个等效引力场中，地球处于<em>较高</em>的引力势（离“引力源”更远），而引力势高处时钟走得快。所以在她掉头的那段时间里，她看到地球的钟<strong>飞快地走</strong>——这一段的“加速补偿”恰好等于解法二里那条同时线的跳变。三种解法算出的数字完全一致，这是相对论自洽性的一个漂亮检验。</p>
+
+<h4>6.5　真实世界的版本</h4>
+<p>2015–2016 年，宇航员 Scott Kelly 在国际空间站连续驻留 340 天，他的同卵双胞胎兄弟 Mark 留在地面。综合狭义效应（高速，钟慢）与广义效应（高空引力弱，钟快），Scott 比 Mark 少衰老约 <strong>8.6 毫秒</strong>。这个数字小得可笑，但它是真实的、被测量到的、由两只生物体承载的时间差。</p>
+
+<h3 class="sec"><span class="num">07</span>长度收缩与 μ 子的“两面一体”</h3>
+
+<h4>7.1　列车–平台推导</h4>
+<p>不要重新假设“尺子会缩短”，而是<strong>用时间膨胀推出长度收缩</strong>——这是逻辑上正确的顺序。</p>
+
+<p>设列车以速度 \(v\) 通过站台，站台长 \(L_0\)（在地面系中静止，故为<strong>固有长度</strong>，proper length）。</p>
+
+<ul>
+<li><strong>地面系（Terri）</strong>：列车从 A 端到 B 端用时 \(\Delta t\)，则 \(L_0=v\Delta t\)。这里 \(L_0\) 是静置的尺，\(\Delta t\) 是两只不同位置的钟（A 处与 B 处）的读数之差，<em>不是</em>固有时。</li>
+<li><strong>列车系（Stella）</strong>：站台以 \(v\) 向后掠过，长度记为 \(L\)。站台的 A 端经过车头、B 端经过车头，这两个事件<strong>发生在车上同一地点</strong>（车头），所以由车头那一只钟计时，得到的是<strong>固有时</strong> \(\Delta t_0\)，且 \(L=v\Delta t_0\)。</li>
+</ul>
+
+<p>由时间膨胀 \(\Delta t=\gamma\Delta t_0\)，于是</p>
+
+<div class="eq">$$\frac{L}{L_0}=\frac{v\Delta t_0}{v\Delta t}=\frac{1}{\gamma}\;\Longrightarrow\;L=\frac{L_0}{\gamma}=L_0\sqrt{1-\frac{v^{2}}{c^{2}}}$$</div>
+
+<div class="eq"><span class="tag">(7.1)</span>$$L=L_0\sqrt{1-\beta^{2}}=\frac{L_0}{\gamma}$$</div>
+
+<p>结论：<strong>相对于观察者运动的物体，沿运动方向的长度收缩一个 \(\gamma\) 因子；垂直方向不变。</strong> 注意三点：</p>
+<ol>
+<li>收缩只发生在<strong>运动方向</strong>上（\(y,z\) 方向不缩）。</li>
+<li>这是<strong>测量</strong>的结果，不是“物质被压扁了”。测量要求<em>同时</em>记录两端坐标——而“同时”是相对的，所以长度也必然是相对的。</li>
+<li>固有长度 \(L_0\) 是<em>最长</em>的那个长度（\(\gamma\ge1\)），与“固有时最短”正好相反。这不是巧合，而是同一件事的两种投影。</li>
+</ol>
+
+<div class="box warn">
+<span class="bt">常见误区 · “谁收缩”取决于谁在测</span>
+<p>两把相同的尺相对运动，各自都认为<em>对方</em>的尺缩短了。这与“同时性相对”完全同源：A 用“自己的同时面”去截 B 的两端，B 用“自己的同时面”去截 A 的两端，两个截面不同，所以两个长度不同。谁都没错。<strong>只有“固有长度”是不变量，而它属于尺自己的静止系。</strong></p>
+</div>
+
+<h4>7.2　μ 子：同一件事的两面</h4>
+<p>这是全篇最好的教学案例，因为它让“时间膨胀”和“长度收缩”在同一组数字上正面相遇。</p>
+
+<p><strong>地面系（看时间）</strong>：μ 子以 \(0.95c\) 飞行，固有时寿命 \(\Delta t_0=2.2\ \mu\mathrm{s}\)，膨胀后 \(\Delta t=\gamma\Delta t_0\)。取 \(\beta=0.95\)，\(\gamma=3.20\)，于是 \(\Delta t=7.05\ \mu\mathrm{s}\)，能走的距离</p>
+
+<div class="eq">$$L_0=v\Delta t=0.95\times3\times10^{8}\times7.05\times10^{-6}\approx2.01\ \mathrm{km}$$</div>
+
+<p><strong>μ 子系（看长度）</strong>：它自己只活 \(2.2\ \mu\mathrm{s}\)，但大气层朝它高速扑来，厚度被压缩为</p>
+
+<div class="eq">$$L=L_0\sqrt{1-\beta^{2}}=2.01\times\sqrt{1-0.95^{2}}\approx2.01\times0.312\approx0.627\ \mathrm{km}$$</div>
+
+<p>而它在 \(2.2\ \mu\mathrm{s}\) 内能走的距离恰好是 \(v\Delta t_0=0.95\times3\times10^{8}\times2.2\times10^{-6}=0.627\ \mathrm{km}\)。</p>
+
+<div class="box demo">
+<span class="bt">Takeaway · 两种描述，一个物理</span>
+<p>地面系说“μ 子活得更久，所以走得更远”；μ 子系说“大气层变薄了，所以来得及穿过”。<strong>两种描述同样有效，是同一枚硬币的两面。</strong>这不是“两种解释”，而是同一段时空间隔在两个坐标系中的两次投影。相对论的自洽性正体现在：无论你选哪个系，<em>“μ 子能否到达地面”这个可观测事实</em>的答案不变。</p>
+<p>这个案例的方法论价值极高：<strong>遇到相对论问题，先问“哪个量是不变量”</strong>，再从最方便的那个系去算。μ 子问题里唯一的不变量是“两事件（产生、衰变）之间的时空间隔”，它在两个系里给出同样的 \(s^{2}\)。</p>
+</div>
+
+<h4>7.3　一个更硬的版本：2000 m 山上的 μ 子计数</h4>
+<p>在山顶和山脚各放一台盖革计数器，测 μ 子通量。实验数据：\(v=0.98c\)，山顶 \(N_0=1000\) 个，山脚 \(N=540\) 个，山高 \(2000\ \mathrm{m}\)，\(\tau=2.2\ \mu\mathrm{s}\)，衰变律 \(N=N_0e^{-t/\tau}\)。</p>
+
+<p><strong>经典计算</strong>：飞行时间 \(t=s/v=2000/(0.98\times3\times10^{8})=6.8\times10^{-6}\ \mathrm{s}\)，于是</p>
+<div class="eq">$$N=1000\times e^{-6.8/2.2}\approx1000\times e^{-3.09}\approx45$$</div>
+<p>与实测 540 相差一个数量级。<strong>经典物理在这里彻底失败。</strong></p>
+
+<p><strong>相对论计算</strong>：\(\gamma=1/\sqrt{1-0.98^{2}}=5.03\)，μ 子系中的固有时间 \(t_0=t/\gamma=1.36\times10^{-6}\ \mathrm{s}\)，于是</p>
+<div class="eq">$$N=1000\times e^{-1.36/2.2}\approx1000\times e^{-0.618}\approx538$$</div>
+<p>与实测 540 吻合到 0.4%。这就是“判决性实验”的样子：不是“稍微好一点”，而是<strong>把一个错 12 倍的预言换成一个对 0.4% 的预言</strong>。</p>
+
+<h3 class="sec"><span class="num">08</span>闵可夫斯基时空：事件、世界线、光锥</h3>
+
+<p>到此为止，所有效应都是“算”出来的。闵可夫斯基（1908）给了它们一个<strong>几何图像</strong>——一旦掌握，你不再需要背公式，只需要画图。</p>
+
+<h4>8.1　三个基本对象</h4>
+<ul>
+<li><strong>事件</strong>（event）：在某一时刻、某一地点发生的一件事。它是时空中的一个<em>点</em> \((t,x,y,z)\)。注意：“一个事件”没有延展，它就是一个点。</li>
+<li><strong>世界线</strong>（worldline）：一个物体从过去到未来的全部事件连成的曲线，即“你个人的时间线”。它必须落在你<em>逐次</em>的光锥内部。</li>
+<li><strong>光锥</strong>（light cone）：从某一事件发出的光，向所有方向传播，在时空里画出的锥面。因为光速有限，它把时空分成“能联系”和“不能联系”两部分。</li>
+</ul>
+
+<p>画图时用<strong>闵可夫斯基图</strong>：横轴一个空间维度（\(x\)），纵轴时间（通常画 \(ct\)，这样光速对应 45° 线）。这个约定非常重要：<em>只有把时间轴乘上 \(c\)，光的世界线才恰好是 45°</em>，图上才能“用尺子量”。</p>
+
+<h4>8.2　五类事件</h4>
+<table>
+<caption>表 1-3　以事件 O 为原点，时空被光锥分成五类</caption>
+<thead><tr><th style="width:26%">区域</th><th style="width:30%">几何</th><th>因果含义</th></tr></thead>
+<tbody>
+<tr><td>未来光锥<strong>面上</strong></td><td>\(s^{2}=0\)，\(t\gt0\)</td><td>只能被光联系。你能“用光”影响它，但不能“到达”它。</td></tr>
+<tr><td>过去光锥<strong>面上</strong></td><td>\(s^{2}=0\)，\(t\lt0\)</td><td>只能被光联系。它的光刚刚能到达你。</td></tr>
+<tr><td>未来光锥<strong>内部</strong></td><td>\(s^{2}\gt0\)，\(t\gt0\)</td><td><strong>你的绝对未来</strong>：可能被你（以低于光速的方式）影响。所有惯性系都同意它在“之后”。</td></tr>
+<tr><td>过去光锥<strong>内部</strong></td><td>\(s^{2}\gt0\)，\(t\lt0\)</td><td><strong>你的绝对过去</strong>：可能影响过你。所有惯性系都同意它在“之前”。</td></tr>
+<tr><td>其余（“别处”）</td><td>\(s^{2}\lt0\)</td><td><strong>绝对遥远</strong>（absolute elsewhere）：与 O <em>因果不相连</em>。它的时间次序可以被不同参考系颠倒——这正是第 04 节“同时性相对”的几何表述。</td></tr>
+</tbody>
+</table>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · \(s^{2}\) 的符号就是因果性的判据</span>
+<p>定义时空间隔</p>
+<div class="eq tight">$$s^{2}=c^{2}\Delta t^{2}-\left(\Delta x^{2}+\Delta y^{2}+\Delta z^{2}\right)$$</div>
+<p>它是洛伦兹变换下的<strong>不变量</strong>（第二篇第 19 节会证明）。三个符号对应三种物理：</p>
+<ul style="margin-bottom:0">
+<li>\(s^{2}\gt0\)（<strong>类时</strong>，timelike）：有静质量的粒子能走的世界线。可定义固有时 \(\Delta\tau=\sqrt{s^{2}}/c\)。</li>
+<li>\(s^{2}=0\)（<strong>类光</strong>，lightlike/null）：光的世界线。</li>
+<li>\(s^{2}\lt0\)（<strong>类空</strong>，spacelike）：任何信号都来不及走。这类事件之间<em>不存在</em>因果联系，因此“先后”无意义。</li>
+</ul>
+<p>注意：不同教材用 \(s^{2}=\Delta r^{2}-c^{2}\Delta t^{2}\)（粒子物理常用，号反过来），符号约定不同但物理相同。课件用了 \(c^{2}\Delta t^{2}-\Delta r^{2}\)，本讲义统一采用它。</p>
+</div>
+
+<h4>8.3　同时线与世界线的斜率</h4>
+<p>在闵氏图上，一个惯性观察者有两条重要的线：</p>
+<ul>
+<li><strong>世界线</strong>：斜率 \(1/v\)（若纵轴是 \(ct\)，则斜率是 \(c/v\)）。静止观察者的世界线是<strong>竖直</strong>的。</li>
+<li><strong>同时线</strong>：斜率 \(v/c^{2}\)（纵轴 \(ct\) 时为 \(v/c\)）。静止观察者的同时线是<strong>水平</strong>的。</li>
+</ul>
+
+<p>推导很短。洛伦兹变换 \(t'=\gamma\left(t-\frac{v}{c^{2}}x\right)\)。同时线定义为 \(t'=\text{const}=T\)，于是</p>
+
+<div class="eq">$$T=\gamma\left(t-\frac{v}{c^{2}}x\right)\;\Longrightarrow\;t=\frac{v}{c^{2}}x+\frac{T}{\gamma}$$</div>
+
+<p>这是 \(t\text{–}x\) 平面上的一条直线，斜率 \(v/c^{2}\)。注意这个斜率与 \(v\) <strong>同号</strong>：系向右运动，同时线就向右上倾。</p>
+
+<div class="box demo">
+<span class="bt">核心几何关系 · 同时线关于 45° 光锥线与世界线对称</span>
+<p>世界线斜率 \(1/v\)，同时线斜率 \(v/c^{2}\)（取 \(c=1\) 时为 \(1/v\) 与 \(v\)）。两者的乘积为 1，意味着它们<strong>关于 45° 线互为镜像</strong>。这就是闵氏图最重要的一条读图规则：</p>
+<ul style="margin-bottom:0">
+<li>世界线越靠近时间轴（\(v\) 小），同时线越靠近空间轴（几乎水平）——回到经典直觉。</li>
+<li>世界线越靠近 45°（\(v\to c\)），同时线也越靠近 45°，两条线挤在一起——“同时”变得越来越“斜”。</li>
+<li>两者永远不能越过 45° 线，因为 \(v\lt c\)。<strong>光锥就是同时线的极限位置。</strong></li>
+</ul>
+</div>
+
+<h4>8.4　用三条同时线重看“同时性相对”</h4>
+<p>课件给了一组直接的数值感受：三个事件 A、B、C 在空间上依次排列（比如沿运动方向排开），观察者的速度为</p>
+<ul>
+<li>\(v=0\)：\(t_A=t_B=t_C\)——三者同时，同时线水平。</li>
+<li>\(v=+0.3c\)：\(t_C\lt t_B\lt t_A\)——同时线向右上倾，越往前的事件“越早”。</li>
+<li>\(v=-0.5c\)：\(t_A\lt t_B\lt t_C\)——同时线向左上倾，次序完全颠倒。</li>
+</ul>
+<p>同一组事件，三种“同时”排序。<strong>没有任何一个排序更“真”</strong>，除非这些事件之间有因果关系（那样它们就不会是类空分离的）。</p>
+
+<h3 class="sec"><span class="num">09</span>运动物体“看起来”什么样：Terrell 旋转</h3>
+
+<p>这一节在课件里是靠大量图片讲的，但它的概念极其重要，而且<strong>几乎每个人第一次都会搞错</strong>。</p>
+
+<h4>9.1　“测量的形状” ≠ “看到的形状”</h4>
+<p>长度收缩说的是：在<em>你的参考系中同时</em>记录物体两端的位置，得到的间距变短了。这是一个<strong>测量</strong>陈述，需要一整套同步好的钟。</p>
+
+<p>但“看到”（视觉外观）是另一回事：进入你眼睛（或相机）的光子，是从物体<em>不同部位、在不同时刻</em>发出的。物体远端的光要早发一点才能和近端的光同时到达。这个<strong>差分时间延迟</strong>会让快速运动物体的视觉图像发生畸变。</p>
+
+<h4>9.2　Terrell 旋转（1959）</h4>
+<p>1959 年，James Terrell 与 Roger Penrose 各自独立指出：差分时间延迟效应使得快速运动物体的<strong>视觉外观与其测量形状相当不同</strong>。具体结果令人意外——</p>
+
+<div class="box demo">
+<span class="bt">结论 · 视觉上根本看不到尺缩，取而代之的是一个“旋转”</span>
+<p>一个高速掠过的立方体，你看到的不是“被压扁的立方体”，而是<strong>一个转过了一定角度的立方体</strong>——你甚至能看到它<em>背面</em>（原本被挡住的那一面）。速度越大，转过的角度越大；理论上当 \(v\to c\) 时，只剩下侧面 \(DA=L\) 可见，正面 \(AB\) 完全从视野中消失。</p>
+<p>这个效应叫 <strong>Terrell 旋转</strong>（Terrell rotation）或 Terrell–Penrose 效应。它是<em>纯运动学</em>的视觉效果，与多普勒效应、光行差叠加后，才构成“你真正看到的画面”。</p>
+</div>
+
+<p>课件引用了 2025 年 <em>Communications Physics</em> 8:161 的实验工作，以及 George Gamow《物理世界奇遇记》（<em>Mr. Tompkins in Wonderland</em>）里那个“光速只比自行车快一点”的世界——在那样的世界里，骑车人能看到身后的景物、街道会弯曲、相对论效应成为日常景观。这类“思想实验小说”是建立相对论直觉的极好工具。</p>
+
+<div class="box warn">
+<span class="bt">常见误区 · 三件事必须分清</span>
+<ol style="margin-bottom:0">
+<li><strong>长度收缩</strong>：参考系中<em>同时测量</em>两端得到的长度。真实、可计算、是时空几何的结果。</li>
+<li><strong>视觉外观</strong>：同一时刻到达眼睛的光子构成的图像。受光行差 + 差分延迟影响，表现为“旋转”而非“压扁”。</li>
+<li><strong>多普勒效应</strong>：频率/颜色的变化。与上面两个独立，但通常叠加在一起。</li>
+</ol>
+<p style="margin-top:8px">把 1 和 2 混为一谈，是相对论最常见的错误之一。教材上说“高速物体变短”，说的是 1；你在照片上看到的，是 2。</p>
+</div>
+
+<h3 class="sec"><span class="num">10</span>洛伦兹变换的推导与低速极限</h3>
+
+<p>前面所有效应都可以从洛伦兹变换统一导出。课件给了两条推导路线：<strong>长度收缩法</strong>（直观，用已有的结论）与<strong>间隔不变法</strong>（深刻，从第一原理出发）。两条都要会。</p>
+
+<h4>10.1　路线一：用长度收缩推导</h4>
+<p>设 \(S'\) 相对 \(S\) 以 \(u\) 沿 \(x\) 运动，\(t=t'=0\) 时原点重合。事件 \(P=(x,y,z,t)\)。</p>
+
+<p>在 \(S\) 系中量 \(x\)，可以拆成两段：（i）从 \(S\) 原点到此刻 \(O'\) 所在位置，长度 \(ut\)；（ii）从 \(O'\) 到 \(P\)，这段在 \(S'\) 系里是 \(x'\)，但因为 \(S'\) 在运动，它在 \(S\) 系中<strong>收缩</strong>为 \(x'\sqrt{1-u^{2}/c^{2}}\)。所以</p>
+
+<div class="eq">$$x=ut+x'\sqrt{1-\frac{u^{2}}{c^{2}}}\;\Longrightarrow\;x'=\frac{x-ut}{\sqrt{1-u^{2}/c^{2}}}$$</div>
+
+<p>反过来，在 \(S'\) 系中量 \(x'\)，从 \(S'\) 原点到 \(P\) 的距离由两段组成：\(S\) 系的 \(yz\) 平面到 \(P\) 的距离（在 \(S'\) 系中收缩为 \(x\sqrt{1-u^{2}/c^{2}}\)）减去 \(O\) 到 \(O'\) 的距离（即 \(ut'\)）：</p>
+
+<div class="eq">$$x'=x\sqrt{1-\frac{u^{2}}{c^{2}}}-ut'$$</div>
+
+<p>把第一式代入第二式，解出 \(t'\)：</p>
+
+<div class="eq">$$t'=\frac{x\sqrt{1-u^{2}/c^{2}}-x'}{u}=\gamma\left(t-\frac{u}{c^{2}}x\right)$$</div>
+
+<p>于是完整的<strong>洛伦兹坐标变换</strong>：</p>
+
+<div class="eq"><span class="tag">(10.1)</span>$$x'=\gamma(x-ut),\qquad y'=y,\qquad z'=z,\qquad t'=\gamma\left(t-\frac{u}{c^{2}}x\right)$$</div>
+
+<p>逆变换只需把带撇量换成不带撇量、同时把 \(u\) 换成 \(-u\)（这是相对性原理的直接要求：从 \(S'\) 看，\(S\) 以 \(-u\) 运动）：</p>
+
+<div class="eq"><span class="tag">(10.2)</span>$$x=\gamma(x'+ut'),\qquad t=\gamma\left(t'+\frac{u}{c^{2}}x'\right)$$</div>
+
+<h4>10.2　路线二：用间隔不变推导（备份页内容）</h4>
+<p>设 \(t=t'=0\) 时在原点发出一束光，向外扩张为球面波。在 \(S\) 系与 \(S'\) 系中，波前分别满足</p>
+
+<div class="eq">$$x^{2}+y^{2}+z^{2}=(ct)^{2},\qquad x'^{2}+y'^{2}+z'^{2}=(ct')^{2}$$</div>
+
+<p>两式相减：</p>
+
+<div class="eq">$$(ct)^{2}-\left(x^{2}+y^{2}+z^{2}\right)=(ct')^{2}-\left(x'^{2}+y'^{2}+z'^{2}\right)$$</div>
+
+<p>定义 \(s^{2}\equiv(ct)^{2}-(x^{2}+y^{2}+z^{2})\)，则 \(s'^{2}=s^{2}\)：<strong>时空间隔在洛伦兹变换下不变</strong>。要求这个二次型在<em>线性</em>变换下保持不变，并且 \(x'=0\) 时 \(x=ut\)（原点条件），可以唯一定出 (10.1)——本质上是要求变换矩阵是“双曲旋转”矩阵。这条路线的好处是：它把“光速不变”直接翻译成一个<strong>几何约束</strong>，而洛伦兹变换就是这个几何的“旋转”。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 为什么必须是线性的</span>
+<p>要求 \(x'=\gamma(x-ut)\) 这类形式是线性的，有两条独立理由：（i）时空的<strong>均匀性</strong>——不同地点、不同时刻做同样的实验应得到同样的结果，所以变换不能依赖坐标的绝对数值；（ii）匀速直线运动在 \(S\) 中对应匀速直线运动在 \(S'\) 中，这要求变换把直线映成直线。均匀性 + 惯性定律，就逼出了线性。</p>
+<p>线性 + 保持 \(s^{2}\) 不变，在数学上就是<strong>洛伦兹群</strong>的矩阵。它的结构是 \(SO(1,3)\)：一个“时间–空间”方向的旋转（boost）加三个普通空间旋转。你在 (10.1) 里看到的 \(\gamma\) 与 \(\gamma u/c^{2}\)，正是双曲函数的 \(\cosh\) 与 \(\sinh\)。</p>
+</div>
+
+<h4>10.3　低速极限：为什么我们没发现</h4>
+<p>当 \(u\ll c\) 时，\(\gamma\to1\)，\(\dfrac{u}{c^{2}}x\to0\)，于是</p>
+
+<div class="eq">$$x'\to x-ut,\qquad t'\to t$$</div>
+
+<p>洛伦兹变换<strong>退化</strong>为伽利略变换。用课件的原话说：</p>
+
+<blockquote>
+<p>牛顿的绝对时空概念，是相对论时空概念在参考系相对速度很小时的<strong>近似</strong>。而在相对论中，时间与空间这两个量已经<strong>联结为一个统一的整体</strong>。</p>
+</blockquote>
+
+<p>这句话值得逐字读。它包含两层意思：（i）经典力学不是“错的”，而是“近似的”，它有明确的适用范围；（ii）在相对论里，时空是一个整体（四维），我们不能问“时间本身”或“空间本身”，只能问“时空中的一段”。</p>
+
+<h3 class="sec"><span class="num">11</span>两种时空观对照与理论的层级</h3>
+
+<table>
+<caption>表 1-4　牛顿时空 vs 爱因斯坦时空（课件 p.58 的对照，已补充）</caption>
+<thead><tr><th style="width:16%">方面</th><th style="width:42%">牛顿（绝对）时空</th><th>爱因斯坦（相对论）时空</th></tr></thead>
+<tbody>
+<tr><td><strong>核心概念</strong></td><td>空间与时间是彼此分离、绝对、不变的实体，构成一个静止的“舞台”，事件在台上发生。</td><td>空间与时间交织为一个单一的、动态的四维结构，称为时空。</td></tr>
+<tr><td><strong>时间的性质</strong></td><td>时间是普遍的、绝对的，对所有观察者以同一速率流逝。</td><td>时间是相对的，流逝速率（时间膨胀）依赖相对速度。</td></tr>
+<tr><td><strong>同时性</strong></td><td>对一个观察者同时的两事件，对所有观察者都同时。</td><td>同时性是相对的，不同参考系可能给出不同的同时事件。</td></tr>
+<tr><td><strong>光速</strong></td><td>光速是相对的，应按经典方式与光源速度叠加。</td><td>真空光速 \(c\) 是绝对的，对所有惯性观察者相同，与其相对运动无关。</td></tr>
+<tr><td><strong>关键公式</strong></td><td>伽利略变换：\(x'=x-ut\)，\(t'=t\)</td><td>洛伦兹变换：\(x'=\gamma(x-ut)\)，\(t'=\gamma\left(t-\frac{u}{c^{2}}x\right)\)</td></tr>
+<tr><td><strong>不变量</strong></td><td>时间间隔 \(\Delta t\)、空间长度 \(\Delta r\) 各自独立不变</td><td>时空间隔 \(s^{2}=c^{2}\Delta t^{2}-\Delta r^{2}\) 不变（\(\Delta t\)、\(\Delta r\) 各自都变）</td></tr>
+</tbody>
+</table>
+
+<h4>11.1　经典力学“被推翻”了吗？</h4>
+<p>没有。课件这一段说得非常好，值得完整复述并加注：</p>
+
+<ul>
+<li>经典力学<strong>没有</strong>被推翻，它在自己的适用范围内仍然完全正确、完全有效。相对论<strong>包含</strong>了经典力学的适用范围，并把它扩展到高速领域。</li>
+<li>物理学是<strong>实验科学</strong>。它的理论的核心特征是：用最简洁、最统一的方式解释尽可能多的物理现象。</li>
+<li>物理理论<strong>不是</strong>一成不变的，它持续演化。这种演化往往由<strong>新实验现象</strong>推动——尤其是那些现有理论无法解释的现象。</li>
+</ul>
+
+<div class="box view">
+<span class="bt">多维视角 · “推翻”这个词的误用</span>
+<p>科普文章常说“爱因斯坦推翻了牛顿”。这在科学哲学上是错的，在物理上也是错的。正确的表述是：<strong>理论的适用域被重新划定了</strong>。牛顿力学是相对论在 \(\beta\ll1\) 时的极限，正如几何光学是波动光学在 \(\lambda\ll L\) 时的极限，正如经典力学是量子力学在 \(S\gg\hbar\) 时的极限。</p>
+<p>这个“极限关系”有一个专门的名字：<strong>对应原理</strong>（correspondence principle）。玻尔在构造量子论时把它当作指导原则——新理论必须在旧理论的适用域内退回旧理论。你在第九章会看到它第二次发挥作用：普朗克公式在 \(h\nu\ll kT\) 时退回瑞利–金斯，在 \(h\nu\gg kT\) 时退回维恩。同一个数学结构，不同的极限。</p>
+</div>
+
+<div class="box demo">
+<span class="bt">方法论提炼 · 这一篇的三个“必背动作”</span>
+<ol style="margin-bottom:0">
+<li><strong>判同时</strong>：任何“某某效应”的问题，先画出两事件的时空位置，判定它们在哪个系里同地/同时。同地 \(\Rightarrow\) 可以谈固有时；同时 \(\Rightarrow\) 可以谈固有长度。</li>
+<li><strong>找不变量</strong>：优先用 \(s^{2}\) 或 \(\gamma\)。凡是可以从一个系算到另一个系的量，都先问“哪个是不变的”。</li>
+<li><strong>验极限</strong>：算出结果后令 \(\beta\to0\)，必须回到经典答案；令 \(\beta\to1\)，必须看到发散或退化。任何不满足这两条的推导，一定错了。</li>
+</ol>
+</div>
+
+<!-- ================= 第二篇 ================= -->
+<h2 class="part">Part II · Special Relativity Ⅱ</h2>
+<h3 class="parttitle">第二篇　质量、动量与能量</h3>
+<div class="partline"></div>
+
+<p class="lede">第一篇改完了“运动学”，但动力学还悬着：如果不同惯性系对时间、长度、速度的判断都不同，<strong>动量守恒还能成立吗</strong>？答案是——只有在质量也随速度变化时才成立。这一篇的主线就是这一句：<em>为了让 \(p\) 守恒，必须让 \(m\) 变成 \(\gamma m_0\)；一旦 \(m\) 变成 \(\gamma m_0\)，\(E=mc^2\) 就是它的影子。</em></p>
+
+<h3 class="sec"><span class="num">12</span>Δ 形式与三条推论作为特例</h3>
+
+<p>处理实际问题时，用<strong>坐标差</strong>比用坐标本身方便得多。对任意一对事件 1、2，定义 \(\Delta x=x_2-x_1\)、\(\Delta t=t_2-t_1\)，则洛伦兹变换写成</p>
+
+<div class="eq"><span class="tag">(12.1)</span>$$\Delta x'=\gamma\left(\Delta x-u\Delta t\right),\qquad \Delta t'=\gamma\left(\Delta t-\frac{u}{c^{2}}\Delta x\right),\qquad \Delta y'=\Delta y,\quad \Delta z'=\Delta z$$</div>
+
+<p>这个形式的好处是：<strong>前面所有“效应”都成了它的三个特例</strong>，不需要单独记忆。</p>
+
+<table>
+<caption>表 2-1　三条推论如何从 (12.1) 掉出来</caption>
+<thead><tr><th style="width:18%">条件</th><th style="width:34%">代入 (12.1)</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td><strong>同时性</strong><br>\(\Delta t'=0\)</td><td>\(0=\gamma\left(\Delta t-\frac{u}{c^{2}}\Delta x\right)\)</td><td>\(\Delta t=\dfrac{u}{c^{2}}\Delta x\neq0\)。在 \(S'\) 中同时、但空间上分开的事件，在 \(S\) 中不同时。</td></tr>
+<tr><td><strong>时间膨胀</strong><br>\(\Delta x'=0\)（同一地点）</td><td>\(0=\gamma\left(\Delta x-u\Delta t\right)\Rightarrow\Delta x=u\Delta t\)；代回第二式</td><td>\(\Delta t'=\gamma\left(\Delta t-\frac{u^{2}}{c^{2}}\Delta t\right)=\dfrac{\Delta t}{\gamma}\)，即 \(\Delta t=\gamma\Delta t'\)。<strong>\(S'\) 中同地 \(\Rightarrow\) \(\Delta t'\) 是固有时。</strong></td></tr>
+<tr><td><strong>长度收缩</strong><br>\(\Delta t=0\)（同时测两端）</td><td>\(\Delta x'=\gamma\Delta x\)</td><td>\(L=L_0/\gamma\)。\(S'\) 中静止 \(\Rightarrow\) \(\Delta x'=L_0\) 是固有长度。</td></tr>
+</tbody>
+</table>
+
+<div class="box demo">
+<span class="bt">一句话记住三个效应的关系</span>
+<p><strong>时间膨胀与长度收缩是洛伦兹变换的两个“截面”，不是两条独立定律。</strong>截面取在“同地”上，得到固有时；截面取在“同时”上，得到固有长度。而“同地”和“同时”本身都是参考系依赖的——这就是为什么这两个效应必须成对出现，且互为倒数（一个 \(\gamma\)，一个 \(1/\gamma\)）。</p>
+</div>
+
+<h4>12.1　例题：P1407 前哨站事件</h4>
+<div class="box demo">
+<span class="bt">题目（课件 p.17–20）</span>
+<p>一艘地球星舰被派去检查行星 P1407 上的地球前哨站，该行星的卫星上驻扎着常有敌意的 Reptulian 爬行动物人战斗群。星舰沿直线先后经过行星与卫星，在卫星基地探测到一次高能微波爆发，<strong>1.10 s 之后</strong>又在前哨站探测到一次爆炸；在星舰参考系中测得，前哨站距 Reptulian 基地 \(4.00\times10^{8}\ \mathrm{m}\)。星舰相对行星–卫星系的速率为 \(0.980c\)。</p>
+<p>（a）在行星–卫星系中，这两次事件的距离与时间间隔各是多少？<br>（b）\(\Delta t\) 的负号意味着什么？<br>（c）是爆发引起了爆炸，还是反过来？</p>
+</div>
+
+<p><strong>解</strong> 取星舰为 \(S'\)，行星–卫星系为 \(S\)。\(u=0.980c\)，</p>
+<div class="eq">$$\gamma=\frac{1}{\sqrt{1-0.980^{2}}}=\frac{1}{\sqrt{0.0396}}=5.03$$</div>
+
+<p>约定 \(+x\) 为星舰运动方向。星舰先过行星、再过卫星，所以“前哨站”在卫星基地<em>后方</em>，取 \(\Delta x'=-4.00\times10^{8}\ \mathrm{m}\)，\(\Delta t'=+1.10\ \mathrm{s}\)（爆发在前）。用逆变换（把 \(S'\to S\)）：</p>
+
+<div class="eq">$$\Delta x=\gamma\left(\Delta x'+u\Delta t'\right)=5.03\left(-4.00\times10^{8}+0.980\times3.00\times10^{8}\times1.10\right)$$</div>
+<div class="eq">$$=5.03\left(-4.00\times10^{8}+3.23\times10^{8}\right)\approx-3.9\times10^{8}\ \mathrm{m}$$</div>
+
+<div class="eq">$$\Delta t=\gamma\left(\Delta t'+\frac{u}{c^{2}}\Delta x'\right)=5.03\left(1.10+\frac{0.980\times(-4.00\times10^{8})}{3.00\times10^{8}}\right)$$</div>
+<div class="eq">$$=5.03\left(1.10-1.31\right)\approx-1.0\ \mathrm{s}$$</div>
+
+<p><strong>（b）负号的含义</strong>：在行星–卫星系中，<em>爆炸先发生，爆发后发生</em>——次序与星舰系<b>相反</b>。这不是算错了，而是同时性相对的必然后果：两次事件在空间上分开 \(4\times10^{8}\ \mathrm{m}\)，光要走 \(1.33\ \mathrm{s}\)，而它们的时间间隔只有 \(1.10\ \mathrm{s}\)。也就是说，<strong>光来不及从一处赶到另一处</strong>——两事件是<em>类空分离</em>的。</p>
+
+<p><strong>（c）因果判断</strong>：既然类空，任何信号（包括光）都不可能从一个事件传到另一个，所以<strong>两者之间不存在因果关系</strong>——既不是爆发引起爆炸，也不是爆炸引起爆发。它们大概是同一个更大事件（比如一次交战）的两个独立后果。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 检验：用不变量交叉验证</span>
+<p>算完一定要用 \(s^{2}\) 验一遍，这是防止符号错误最有效的手段。</p>
+<div class="eq tight">$$s'^{2}=c^{2}\Delta t'^{2}-\Delta x'^{2}=9.00\times10^{16}\times1.21-1.60\times10^{17}=-5.1\times10^{16}\ \mathrm{m^{2}}$$</div>
+<div class="eq tight">$$s^{2}=c^{2}\Delta t^{2}-\Delta x^{2}=9.00\times10^{16}\times1.0-1.5\times10^{17}\approx-5\times10^{16}\ \mathrm{m^{2}}$$</div>
+<p>两者一致（在保留有效数字内），且<strong>都为负 = 类空</strong>。类空是“次序可颠倒”的充要条件——所以 (b) 的负号是被 \(s^{2}\lt0\) <em>事先保证</em>的，不是巧合。</p>
+<p>这个判据值得背下来：<strong>看到 \(\Delta t\) 反号，先算 \(s^{2}\)；\(s^{2}\lt0\) 就放心，\(s^{2}\ge0\) 就一定算错了。</strong></p>
+</div>
+
+<h3 class="sec"><span class="num">13</span>光速是极限速度</h3>
+
+<p>为什么相对速度不能达到或超过 \(c\)？课件给了一个非常干净的运动学论证。</p>
+
+<p>取 \(\Delta t=0\)（在 \(S\) 中同时的两点），则 \(\Delta x'=\gamma\Delta x=\Delta x/\sqrt{1-u^{2}/c^{2}}\)。若 \(u\to c\)，分母 \(\to0\)，\(\Delta x'\to\infty\)；若 \(u\gt c\)，分母为<strong>虚数</strong>，\(\Delta x'\) 为虚值——没有物理意义。</p>
+
+<p>所以：</p>
+
+<div class="box demo">
+<span class="bt">结论 · 任何两个惯性系之间的相对速率必须 \(u\lt c\)</span>
+<p>真空光速是一切<strong>真实物体运动</strong>的极限速率。注意这句话的准确边界：</p>
+<ul style="margin-bottom:0">
+<li>它限制的是<strong>有静质量的物体</strong>与<strong>信息的传播</strong>，不限制“几何点的移动”（比如探照灯光斑在远处的扫动、剪刀交点的移动，都可以超光速，因为它们不携带信息）。</li>
+<li>它不限制<strong>空间本身</strong>的膨胀。宇宙学中遥远星系的退行速度可以超过 \(c\)（哈勃流），因为那不是“在空间中运动”。</li>
+<li>它不限制相速度（波峰的速度），只限制群速度/信号速度。</li>
+</ul>
+</div>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 三种“为什么不能超光速”</span>
+<ol>
+<li><strong>运动学</strong>：上面的 \(\gamma\) 虚化论证。</li>
+<li><strong>动力学</strong>：\(E=\gamma m_0c^{2}\)，\(v\to c\) 时 \(E\to\infty\)。要给质子加速到 \(c\)，需要无穷多能量。LHC 把质子加到 \(0.999999991c\)，\(\gamma\approx7000\)，每束能量 7 TeV——再往前一个 9 的代价是指数级的。</li>
+<li><strong>因果性</strong>：若存在超光速信号，就能构造“回到过去”的闭合因果环（tachyonic antitelephone）。具体做法：用两个相对运动的参考系，让超光速信号在 A 系里“向前”，在 B 系里“向后”，往返一次就回到了发出之前。所以“超光速”与“因果律”是<em>逻辑上互斥</em>的，不是工程困难。</li>
+</ol>
+<p style="margin-top:8px">这三条其实是一件事的三种说法：\(c\) 不是“光的速度”，而是<strong>时空的换算系数</strong>——它是把时间换算成长度的汇率。光恰好以这个速度传播，是因为光子静质量为零。就算光子有质量，\(c\) 仍然是那个极限，只是光会慢一点。</p>
+</div>
+
+<h3 class="sec"><span class="num">14</span>相对论速度变换</h3>
+
+<h4>14.1　推导</h4>
+<p>由 \(v_x=\dfrac{dx}{dt}\)、\(v'_x=\dfrac{dx'}{dt'}\)，用复合函数求导（链式法则）：</p>
+
+<div class="eq">$$\frac{dx'}{dt'}=\frac{dx'}{dt}\cdot\frac{dt}{dt'}=\frac{dx/dt-u}{1-\frac{u}{c^{2}}\frac{dx}{dt}}$$</div>
+
+<p>其中用到 \(\dfrac{dt'}{dt}=\gamma\left(1-\dfrac{u}{c^{2}}\dfrac{dx}{dt}\right)\)。于是</p>
+
+<div class="eq"><span class="tag">(14.1)</span>$$v'_x=\frac{v_x-u}{1-\dfrac{uv_x}{c^{2}}},\qquad v'_y=\frac{v_y}{\gamma\left(1-\dfrac{uv_x}{c^{2}}\right)},\qquad v'_z=\frac{v_z}{\gamma\left(1-\dfrac{uv_x}{c^{2}}\right)}$$</div>
+
+<p>逆变换：把带撇量换不带撇量、\(u\to-u\)：</p>
+
+<div class="eq"><span class="tag">(14.2)</span>$$v_x=\frac{v'_x+u}{1+\dfrac{uv'_x}{c^{2}}}$$</div>
+
+<p>注意 \(v_y,v_z\) 的变换里也有 \(\gamma\) 因子，而且分母依赖 \(v_x\)。这一点常被忽略：<strong>横向速度也会变</strong>，因为“横向距离不变但时间变了”。</p>
+
+<h4>14.2　两个必算的例子</h4>
+
+<p><strong>（1）追光实验。</strong> 火车以 \(u\) 追赶一束向前传播的闪光，车上测得的光速是多少？取火车为 \(S'\)、地面为 \(S\)，光速 \(v_x=c\)：</p>
+
+<div class="eq">$$v'_x=\frac{c-u}{1-\dfrac{uc}{c^{2}}}=\frac{c-u}{1-\dfrac{u}{c}}=\frac{c-u}{\dfrac{c-u}{c}}=c$$</div>
+
+<p>仍然是 \(c\)，与参考系运动无关。这就是第一公设的<strong>自洽性检验</strong>：洛伦兹变换之所以是这个形式，正是因为它把 \(c\) 映成 \(c\)。</p>
+
+<p><strong>（2）0.9c + 0.9c。</strong> 飞船以 \(0.9c\) 离开地球，在飞船上向前发射一枚相对飞船 \(0.9c\) 的导弹，导弹相对地球多快？</p>
+
+<div class="eq">$$v=\frac{v'+u}{1+\dfrac{uv'}{c^{2}}}=\frac{0.9c+0.9c}{1+\dfrac{0.9c\times0.9c}{c^{2}}}=\frac{1.8c}{1.81}=0.994c$$</div>
+
+<p>不是 \(1.8c\)，而是 \(0.994c\)。<strong>通过速度合成也无法实现超光速</strong>——这是“光速极限”在运动学层面的直接体现。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 快度：让速度相加变成普通加法</span>
+<p>定义<strong>快度</strong>（rapidity）\(\phi\)：</p>
+<div class="eq tight">$$\tanh\phi=\beta=\frac{v}{c},\qquad \cosh\phi=\gamma,\qquad \sinh\phi=\beta\gamma$$</div>
+<p>则速度合成公式变成一个漂亮的加法：\(\phi_{13}=\phi_{12}+\phi_{23}\)。原因很简单——洛伦兹 boost 就是双曲旋转，而双曲旋转的参数（角度）当然可以直接相加。而 \(\tanh\phi\) 永远落在 \((-1,1)\) 内，所以 \(\beta\) 永远小于 1，<strong>超光速在数学上就是“双曲正切等于 2”，不存在</strong>。</p>
+<p>这就是“为什么不能超光速”的最优雅答案：<em>速度不是可加的，快度才是</em>。经典力学把 \(\phi\approx\beta\) 当作恒等，所以在低速下看到了“速度相加”。</p>
+</div>
+
+<h3 class="sec"><span class="num">15</span>相对论质量与动量</h3>
+
+<h4>15.1　危机：动量守恒会破</h4>
+<p>运动学的关键概念是位移与速度，动力学的关键概念是<strong>质量</strong>。经典力学里，动量 \(p=mv\) 中的 \(m\) 与速度无关。但实验发现，动量<strong>并不与速度成正比</strong>地增长——增长得比线性更快。</p>
+
+<p>更根本的问题是：如果不同惯性系对 \(v\) 的判断不同（第 14 节），而 \(m\) 是常数，那么“\(\sum mv\) 守恒”这个陈述<em>不可能在所有惯性系中同时成立</em>。我们可以用课件的“分裂实验”把它变成一个可算的矛盾。</p>
+
+<h4>15.2　分裂实验推导 \(m=\gamma m_0\)</h4>
+<p>设一个粒子在 \(S'\) 系中静止，某时刻分裂为两个<strong>完全相同</strong>的碎片 A、B，沿相反方向以相同速率 \(u\) 飞出（这是 \(S'\) 系中的对称描述）。</p>
+
+<p>现在取另一个参考系 \(S\)，它相对 \(S'\) 以速率 \(u\) 沿 \(-x\) 方向运动。在 \(S\) 中，碎片 A 恰好<strong>静止</strong>。A 在 \(S'\) 中的速度是 \(-u\)，用速度变换求 B 在 \(S\) 中的速度：</p>
+
+<div class="eq">$$v_B=\frac{v'_B-(-u)}{1-\frac{(-u)v'_B}{c^{2}}}=\frac{u+u}{1+\frac{u^{2}}{c^{2}}}=\frac{2u}{1+u^{2}/c^{2}}$$</div>
+
+<p>在 \(S\) 中写动量守恒。分裂前：整个粒子以速率 \(u\) 运动（因为 \(S'\) 相对 \(S\) 以 \(u\) 反向运动，故粒子在 \(S\) 中的速度是 \(u\)），总质量 \(M\)，动量 \(Mu\)。分裂后：A 静止（动量为零），B 以 \(v_B\) 运动，动量 \(m_Bv_B\)。所以</p>
+
+<div class="eq">$$Mu=m_Bv_B,\qquad M=m_A+m_B$$</div>
+
+<p>（第二个等式是质量守恒，在此处作为假设使用。）代入 \(v_B\)：</p>
+
+<div class="eq">$$\left(m_A+m_B\right)u=m_B\cdot\frac{2u}{1+u^{2}/c^{2}}$$</div>
+
+<p>消去 \(u\)，解出比值：</p>
+
+<div class="eq">$$m_A+m_B=\frac{2m_B}{1+u^{2}/c^{2}}\;\Longrightarrow\;\frac{m_B}{m_A}=\frac{1+u^{2}/c^{2}}{1-u^{2}/c^{2}}$$</div>
+
+<p>再把 \(v_B=\dfrac{2u}{1+u^{2}/c^{2}}\) 反解出 \(u\)（取物理解，即 \(u\lt c\) 的那个根）：</p>
+
+<div class="eq">$$\frac{u}{c}=\frac{1-\sqrt{1-v_B^{2}/c^{2}}}{v_B/c}$$</div>
+
+<p>代回比值，经过化简（关键恒等式：\(1-\beta_B^{2}=\dfrac{4(1-s)}{(1+s)^{2}}\)，其中 \(s=\sqrt{1-\beta_B^{2}}\)），得到一个极为简洁的结果：</p>
+
+<div class="eq">$$\frac{m_B}{m_A}=\frac{1}{\sqrt{1-v_B^{2}/c^{2}}}=\gamma_B$$</div>
+
+<p>在 \(S\) 中 A 静止，故 \(m_A=m_0\)（静质量）；B 以 \(v_B\) 运动，故 \(m_B=\gamma m_0\)。把 \(v_B\) 改记作 \(v\)：</p>
+
+<div class="eq"><span class="tag">(15.1)</span>$$m=\frac{m_0}{\sqrt{1-v^{2}/c^{2}}}=\gamma m_0$$</div>
+
+<div class="box demo">
+<span class="bt">这个推导在逻辑上做了什么</span>
+<p>它<strong>没有</strong>假设“质量随速度变化”。它只用了三件事：（i）速度变换（已由洛伦兹变换给出）；（ii）动量守恒在 \(S\) 中成立；（iii）质量守恒。三者<em>不能同时成立</em>，除非 \(m\) 是速度的函数。所以 (15.1) 不是“新假设”，而是<strong>为了保住动量守恒所必须付出的代价</strong>。</p>
+<p>课件原话：“在牛顿力学中 \(m_A=m_B\)，上式不成立，动量不守恒。怎么办？”——答案就是：让 \(m_A,m_B\) 成为各自速率的函数。</p>
+</div>
+
+<h4>15.3　相对论动量与“牛顿第二定律失效”</h4>
+<div class="eq"><span class="tag">(15.2)</span>$$\mathbf{p}=m\mathbf{v}=\gamma m_0\mathbf{v}=\frac{m_0\mathbf{v}}{\sqrt{1-v^{2}/c^{2}}}$$</div>
+
+<div class="eq"><span class="tag">(15.3)</span>$$\mathbf{F}=\frac{d\mathbf{p}}{dt}=\frac{d}{dt}\left(m\mathbf{v}\right)\neq m\mathbf{a}\neq m\frac{d\mathbf{v}}{dt}$$</div>
+
+<p>在相对论中，力仍然定义为动量的变化率 \(F=dp/dt\)（这个定义保留），但<strong>牛顿第二定律 \(F=ma\) 的形式不再成立</strong>，因为 \(m\) 也在变。展开可得</p>
+
+<div class="eq">$$\mathbf{F}=\gamma m_0\mathbf{a}+\gamma^{3}m_0\frac{\left(\mathbf{v}\cdot\mathbf{a}\right)\mathbf{v}}{c^{2}}$$</div>
+
+<p>这个式子说明一个重要的物理事实：<strong>纵向（沿速度方向）的“惯性”是 \(\gamma^{3}m_0\)，横向是 \(\gamma m_0\)</strong>。质量不再是一个标量，而是一个“张量式”的对象——加速度与力不再同向。这是“相对论质量”这个概念的局限所在，也是现代教材改用四维动量的原因。</p>
+
+<div class="box warn">
+<span class="bt">常见误区 · 关于“相对论质量”的三点澄清</span>
+<ol style="margin-bottom:0">
+<li><strong>“质量变大”不是“物质变多”。</strong> \(m=\gamma m_0\) 是一个<em>动力学量</em>，它表达的是“同样的力产生的加速度更小”，即惯性增大。粒子内部的粒子数一个没多。</li>
+<li><strong>现代惯例已很少用 \(m=\gamma m_0\)。</strong> 主流做法是：\(m\) 永远指静质量（一个洛伦兹标量），把 \(\gamma\) 吸收进四维动量 \(p^{\mu}=m(\gamma c,\gamma\mathbf{v})\)。这样写，“质量”是不变量，符合相对论的精神。课件保留了历史写法，考试按课件来，但你要知道两种语言可以互译。</li>
+<li><strong>光子没有静质量，但有动量。</strong> \(m_0=0\) 时 (15.1) 给出 \(m=0/0\)，无意义；必须改用 \(E=pc\)（第 18 节）。这就是为什么“光子有质量”这个说法是错的，但它确实有动量、有能量、会被引力弯折。</li>
+</ol>
+</div>
+
+<h3 class="sec"><span class="num">16</span>相对论能量与质能关系</h3>
+
+<h4>16.1　总能量与静能</h4>
+<p>把相对论质量乘上 \(c^{2}\)，就得到<strong>总能量</strong>：</p>
+
+<div class="eq"><span class="tag">(16.1)</span>$$E=mc^{2}=\gamma m_0c^{2}=\frac{m_0c^{2}}{\sqrt{1-v^{2}/c^{2}}}$$</div>
+
+<p>当 \(v=0\) 时，\(E_0=m_0c^{2}\)，这叫<strong>静能</strong>（rest energy）——粒子静止时仍具有的能量。孤立系统的总能量 \(E\) 不变。</p>
+
+<p>粒子的<strong>动能</strong>定义为总能量与静能之差：</p>
+
+<div class="eq"><span class="tag">(16.2)</span>$$E_k=E-E_0=mc^{2}-m_0c^{2}=\left(\gamma-1\right)m_0c^{2}$$</div>
+
+<h4>16.2　动能公式的推导</h4>
+<p>相对论中功能定理仍然成立。由 \(E_k=\int F\,dx=\int\dfrac{dp}{dt}v\,dt=\int v\,dp\)，分部积分：</p>
+
+<div class="eq">$$E_k=\int_{0}^{v}v\,d\left(\gamma m_0v\right)=\left[\gamma m_0v^{2}\right]_{0}^{v}-\int_{0}^{v}\gamma m_0v\,dv$$</div>
+
+<p>利用 \(\gamma m_0v\,dv=m_0c^{2}d\gamma\)（因为 \(d\gamma=\gamma^{3}\frac{v\,dv}{c^{2}}\)，且 \(\gamma^{3}v^{2}/c^{2}=\gamma^{2}-1\)），得</p>
+
+<div class="eq">$$E_k=\gamma m_0v^{2}-m_0c^{2}\left(\gamma-1\right)=\left(\gamma-1\right)m_0c^{2}$$</div>
+
+<p>与 (16.2) 一致。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 低速极限与 \(\frac12 mv^{2}\) 的来源</span>
+<p>把 \(\gamma\) 展开：\(\gamma=1+\frac12\beta^{2}+\frac38\beta^{4}+\cdots\)。于是</p>
+<div class="eq tight">$$E_k=m_0c^{2}\left(\frac12\frac{v^{2}}{c^{2}}+\frac38\frac{v^{4}}{c^{4}}+\cdots\right)=\frac12m_0v^{2}+\frac38m_0\frac{v^{4}}{c^{2}}+\cdots$$</div>
+<p>第一项正是经典动能。所以 <strong>\(\frac12 mv^{2}\) 不是“错的公式”，而是相对论动能在 \(\beta\to0\) 时的首项</strong>。第二项 \(\frac38m_0v^{4}/c^{2}\) 是首个相对论修正，在 \(v=0.1c\) 时约为经典值的 0.75%。</p>
+<p>这也解释了一个常被问的问题：为什么动能是 \(\frac12mv^{2}\) 而不是 \(mv^{2}\)？从相对论看，它来自 \(\gamma\) 展开的二次项系数 \(1/2\)；从经典看，它来自 \(\int v\,dp=\int mv\,dv\)。两者是同一个数学事实。</p>
+</div>
+
+<h4>16.3　速度与动能的关系</h4>
+<p>由 \(E_k=(\gamma-1)m_0c^{2}\) 反解 \(v\)：</p>
+
+<div class="eq"><span class="tag">(16.3)</span>$$v^{2}=c^{2}\left[1-\left(1+\frac{E_k}{m_0c^{2}}\right)^{-2}\right]$$</div>
+
+<p>这个式子的行为值得记住：\(E_k\ll m_0c^{2}\) 时 \(v\approx\sqrt{2E_k/m_0}\)（经典）；\(E_k\gg m_0c^{2}\) 时 \(v\to c\)，且</p>
+
+<div class="eq">$$1-\frac{v}{c}\approx\frac{m_0^{2}c^{4}}{2E_k^{2}}$$</div>
+
+<p>即速度“逼近光速”的速度是<strong>能量的平方反比</strong>。这就是为什么加速器要把能量提高四个数量级，才能把 \(0.99c\) 变成 \(0.9999c\)。</p>
+
+<h4>16.4　质能关系：质量守恒与能量守恒的统一</h4>
+<div class="eq"><span class="tag">(16.4)</span>$$E=mc^{2}\;\Longrightarrow\;\sum_i E_i=\sum_i m_ic^{2}=\text{常量}\;\Longleftrightarrow\;\sum_i m_i=\text{常量}$$</div>
+
+<p>这是相对论最重大的结论之一：它把粒子的能量 \(E\) 与质量 \(m\) <strong>直接挂钩</strong>。质量是物体所含<em>能量多少</em>的度量；于是<strong>能量守恒定律立刻给出质量守恒定律</strong>。</p>
+
+<p>历史上，这两条是被当作两条<em>彼此独立</em>的自然定律分别发现的；在相对论中，它们完全被统一。这是一个典型的例子：<strong>理论统一的标志，是原本独立的两条守恒律变成同一件事的两种写法。</strong></p>
+
+<div class="box view">
+<span class="bt">多维视角 · \(c^{2}\) 是个“汇率”，不是“效率”</span>
+<p>很多人把 \(E=mc^{2}\) 读成“质量可以变成巨大的能量”，然后惊讶于“1 克物质等于 2 万吨 TNT”。这个读法没错，但漏掉了重点。</p>
+<p>\(c^{2}=9\times10^{16}\ \mathrm{m^{2}/s^{2}}\) 是一个<strong>单位换算系数</strong>，本质上是“1 秒等于 30 万公里”的平方。它大，只说明我们日常用的“千克”和“焦耳”两个单位之间汇率悬殊，<em>不说明</em>质能转换很“高效”。真正的问题永远是：<strong>能转换多少？</strong>化学燃烧只动用电子结合能的 \(10^{-10}\) 量级，核裂变动用 \(10^{-3}\) 量级，正反物质湮灭才是 100%。所以“1 克物质 = 2 万吨 TNT”这句话只在<em>完全湮灭</em>时成立；烧掉 1 克煤，释放的能量连这个数的十亿分之一都不到。</p>
+<p>这个区分极其重要：<strong>\(E=mc^{2}\) 说“质量就是能量”，而不是说“质量容易变成能量”。</strong></p>
+</div>
+
+<h3 class="sec"><span class="num">17</span>核能：质量亏损的算术</h3>
+
+<h4>17.1　质量亏损</h4>
+<p>核反应中，设反应物与产物的总静质量分别为 \(m_{01},m_{02}\)，总动能分别为 \(E_{k1},E_{k2}\)。由总能量守恒：</p>
+
+<div class="eq">$$m_{01}c^{2}+E_{k1}=m_{02}c^{2}+E_{k2}$$</div>
+
+<div class="eq"><span class="tag">(17.1)</span>$$E_{k2}-E_{k1}=m_{01}c^{2}-m_{02}c^{2}=\Delta m_0c^{2}$$</div>
+
+<p>左边是反应释放的能量，右边是反应中总静质量的<strong>减少</strong>——称为<strong>质量亏损</strong>（mass defect）。所以：</p>
+
+<div class="box demo">
+<span class="bt">一句话 · 核能来自质量亏损，且严格按 \(\Delta E=\Delta m_0c^{2}\)</span>
+<p>这里没有“近似”，没有“部分转换”。反应前后总能量守恒、总动量守恒，<em>静质量之和必然减少</em>，差额以动能（最终以热、光、辐射）形式出现。</p>
+</div>
+
+<h4>17.2　实用的换算：1 amu = 931.5 MeV</h4>
+<p>原子质量单位 \(1\ \mathrm{amu}=1.66054\times10^{-27}\ \mathrm{kg}\)。由 \(\Delta E=\Delta m_0c^{2}\)：</p>
+
+<div class="eq">$$1\ \mathrm{amu}\times c^{2}=1.66054\times10^{-27}\times\left(2.998\times10^{8}\right)^{2}\ \mathrm{J}=1.492\times10^{-10}\ \mathrm{J}$$</div>
+
+<div class="eq">$$=\frac{1.492\times10^{-10}}{1.602\times10^{-19}}\ \mathrm{eV}=931.5\ \mathrm{MeV}$$</div>
+
+<p>这个数字要背下来，它是所有核物理估算的“汇率”。</p>
+
+<h4>17.3　裂变：1 克 U-235 到底有多猛</h4>
+<p>单个 \(^{235}\mathrm{U}\) 裂变释放约 \(174\ \mathrm{MeV}\)（约 \(0.18676\ \mathrm{amu}\) 的质量亏损 \(\times 931\ \mathrm{MeV/amu}\)）。1 克 U-235 含</p>
+
+<div class="eq">$$\frac{6.022\times10^{23}}{235}\times1\approx2.56\times10^{21}\ \text{个原子}$$</div>
+
+<div class="eq">$$E=174\ \mathrm{MeV}\times2.56\times10^{21}\approx4.45\times10^{23}\ \mathrm{MeV}$$</div>
+
+<p>1 吨 TNT 当量 \(=2.61\times10^{22}\ \mathrm{MeV}\)，所以</p>
+
+<div class="eq">$$\frac{4.45\times10^{23}}{2.61\times10^{22}}\approx17\ \text{吨 TNT}$$</div>
+
+<p><strong>1 克 U-235 完全裂变 ≈ 17 吨 TNT。</strong></p>
+
+<p>反过来，广岛“小男孩”装药 60 kg 铀，实际当量 1.25 万吨。若 60 kg 全部裂变，当量应约为 \(60\times17=1020\) 吨/克 \(\times1000\)… 换算一下：\(60\ \mathrm{kg}=60\,000\ \mathrm{g}\)，理论当量 \(60\,000\times17=1.02\times10^{6}\) 吨。实际 \(1.25\times10^{4}\) 吨，比值</p>
+
+<div class="eq">$$\frac{1.25\times10^{4}}{1.02\times10^{6}}\approx1.2\%$$</div>
+
+<p>与史料记载的“核装药利用率约 1.3%”高度吻合。这个计算的意义不在数字，而在于：<strong>用 \(E=mc^{2}\) 加上一点算术，就能反推出一个历史事件的工程细节</strong>。这是理论“解释力”的极好例证。</p>
+
+<h4>17.4　聚变：为什么更猛</h4>
+<p>轻核聚变的典型反应</p>
+
+<div class="eq">$$^{2}\mathrm{D}+^{3}\mathrm{T}\rightarrow{}^{4}\mathrm{He}\left(3.5\ \mathrm{MeV}\right)+n\left(14.1\ \mathrm{MeV}\right)$$</div>
+
+<p>单次释放 \(17.6\ \mathrm{MeV}\)，平均每核子 \(17.6/5=3.5\ \mathrm{MeV}\)；而 U-235 裂变约 \(174/236=0.74\ \mathrm{MeV}\) 每核子。所以<strong>按单位质量算，聚变释放的能量约为裂变的 4 倍</strong>。恒星中的质子–质子链把 4 个质子合成一个 \(^{4}\mathrm{He}\)，净释放 \(26.73\ \mathrm{MeV}\)（其中包含两个正电子湮灭与中微子带走的能量）。</p>
+
+<p>作为量级对比：1 摩尔 U-235 裂变约 \(1.8\times10^{10}\ \mathrm{kJ}\)，而 1 摩尔辛烷燃烧只有 \(5471\ \mathrm{kJ}\)——<strong>相差约 300 万倍</strong>。这就是“核能”与“化学能”之间的鸿沟：前者动的是强相互作用结合能（MeV 量级），后者动的是电磁结合能（eV 量级）。</p>
+
+<div class="box view">
+<span class="bt">多维视角 · 从原子弹到 BEST：同一条公式，两种用途</span>
+<p>课件把邓稼先、“小男孩”、氢弹的三段式结构（裂变点火 → 聚变 → 裂变外壳增殖）与合肥 BEST（燃烧等离子体全超导托卡马克，计划 2027 年建成）放在一起讲，用意很清楚：<strong>\(E=mc^{2}\) 只告诉你“有多少能量”，不告诉你“用来做什么”</strong>。</p>
+<p>技术上，受控聚变的难点完全不在核物理，而在<em>约束</em>——要把 1 亿度的等离子体悬空足够久（Lawson 判据：\(n\tau T\) 超过阈值）。这提醒我们：一个物理定律的“可用性”，取决于工程上能否创造出它成立的条件。这句话在第九章会再出现一次（黑体、单光子探测都需要极端的实验条件）。</p>
+</div>
+
+<h3 class="sec"><span class="num">18</span>动量–能量关系与三个极限</h3>
+
+<h4>18.1　\(E^{2}=p^{2}c^{2}+m_0^{2}c^{4}\)</h4>
+<p>比较 \(E=mc^{2}\) 与 \(p=mv\)，消去 \(v\)：由 \(p=mv=\gamma m_0v\) 与 \(E=\gamma m_0c^{2}\)，得</p>
+
+<div class="eq">$$v=\frac{c^{2}p}{E}$$</div>
+
+<p>代入能量公式 \(E=\dfrac{m_0c^{2}}{\sqrt{1-v^{2}/c^{2}}}\)，两边平方并整理：</p>
+
+<div class="eq"><span class="tag">(18.1)</span>$$E^{2}=p^{2}c^{2}+m_0^{2}c^{4}$$</div>
+
+<p>这是相对论最重要的一个恒等式。它的地位相当于经典力学里的 \(E_k=p^{2}/2m\)，但更基本——因为它在<strong>任意速度</strong>下都成立，且 \(m_0=0\) 时仍然有意义。</p>
+
+<p>对动能为 \(E_k\) 的粒子，\(E=E_k+m_0c^{2}\)，代入展开：</p>
+
+<div class="eq"><span class="tag">(18.2)</span>$$E_k^{2}+2E_km_0c^{2}=p^{2}c^{2}$$</div>
+
+<h4>18.2　三个极限</h4>
+<table>
+<caption>表 2-2　(18.2) 的三个极限区域</caption>
+<thead><tr><th style="width:22%">区域</th><th style="width:26%">条件</th><th>近似结果与物理含义</th></tr></thead>
+<tbody>
+<tr><td><strong>经典</strong></td><td>\(E_k\ll m_0c^{2}\)</td><td>左边第一项 \(E_k^{2}\) 可忽略，得 \(2E_km_0c^{2}=p^{2}c^{2}\)，即 \(E_k=\dfrac{p^{2}}{2m_0}=\dfrac12m_0v^{2}\)。<em>经典动能是相对论动能的低能近似。</em></td></tr>
+<tr><td><strong>极端相对论</strong></td><td>\(E_k\gg m_0c^{2}\)</td><td>左边第二项可忽略，得 \(E_k\approx pc\)。动能与动量成<strong>线性</strong>关系，而非平方关系。<em>此时“质量”几乎不起作用，粒子行为更像光。</em></td></tr>
+<tr><td><strong>零质量</strong></td><td>\(m_0=0\)</td><td>(18.1) 给出 \(E=pc\)。<strong>光子、胶子、引力波</strong>属于此类。它们没有静质量，但携带能量与动量，速度恒为 \(c\)。</td></tr>
+</tbody>
+</table>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · \(E^{2}-p^{2}c^{2}\) 是洛伦兹不变量</span>
+<p>\(m_0^{2}c^{4}=E^{2}-p^{2}c^{2}\) 在一切惯性系中相同——这正是 (18.1) 的深层含义：<strong>静质量是四维动量 \((E/c,\mathbf{p})\) 的“模长”</strong>。四维动量的平方（用闵氏度规）就是 \(m_0^{2}c^{2}\)。</p>
+<p>所以“静质量”这个概念的现代定义是：<em>四维动量的不变量长度</em>。它不随参考系变，因为它不是“某三维矢量的长度”，而是四维矢量的长度。这句话解决了很多困惑：为什么光子的 \(m_0=0\) 却没有“消失”？因为它的四维动量是类光的（模长为零），但它仍然是一个合法的四维矢量。</p>
+<p>更进一步：在粒子物理里，说“发现了一个新粒子”，通常就是报告它在不变质量谱上的一个峰——横坐标是 \(\sqrt{E^{2}-p^{2}c^{2}}/c^{2}\)。希格斯玻色子的 125 GeV 就是这么读出来的。</p>
+</div>
+
+<h4>18.3　例题：动能等于静能时，速度多大？</h4>
+<div class="box demo">
+<span class="bt">题目（课件 p.45）</span>
+<p>粒子以多大速度运动时，其动能等于静能？</p>
+<p><strong>解</strong> 令 \(E_k=m_0c^{2}\)，代入 \(E_k=(\gamma-1)m_0c^{2}\)：</p>
+<div class="eq tight">$$\gamma-1=1\;\Longrightarrow\;\gamma=2\;\Longrightarrow\;\frac{1}{\sqrt{1-\beta^{2}}}=2\;\Longrightarrow\;1-\beta^{2}=\frac14$$</div>
+<div class="eq tight">$$\beta=\frac{\sqrt{3}}{2}\approx0.866\;\Longrightarrow\;v\approx0.866c=2.60\times10^{8}\ \mathrm{m/s}$$</div>
+<p>注意这个结果的“标志性”：<strong>\(\gamma=2\)（即 \(v=0.866c\)）是“动能等于静能”的分界线</strong>，也是“经典公式开始明显失效”的门槛。工程上通常把 \(\gamma\gt2\) 的粒子称为“相对论性粒子”。</p>
+</div>
+
+<h4>18.4　“我的天”粒子（Oh-My-God Particle）</h4>
+<p>1991 年探测到的极高能宇宙线，能量约 \(3.2\times10^{20}\ \mathrm{eV}\)。它相当于什么？</p>
+
+<p>一个网球：\(m=50\ \mathrm{g}\)，发球速度 \(186\ \mathrm{km/h}=51\ \mathrm{m/s}\)，动能</p>
+<div class="eq">$$E=\frac12mv^{2}=\frac12\times0.050\times51^{2}\approx65\ \mathrm{J}=4.06\times10^{20}\ \mathrm{eV}$$</div>
+
+<p>两者能量相当。而质量比：质子 \(1.67\times10^{-27}\ \mathrm{kg}\)，网球 \(0.05\ \mathrm{kg}\)，比值 \(3.3\times10^{25}\)；网球与地球（\(5.97\times10^{24}\ \mathrm{kg}\)）的比值 \(8.4\times10^{-27}\)……课件的类比是“质子与网球的质量比 ≈ 网球与地球的质量比”，数量级上是同一量级（\(10^{25}\) 与 \(10^{26}\)）。</p>
+
+<p>由 (16.3) 反解速度：</p>
+<div class="eq">$$\frac{v}{c}=1-5\times10^{-24}\;\Longrightarrow\;v=0.9999999999999999999999951\,c$$</div>
+
+<p>即 \(299\,792\,457.999999\ \mathrm{m/s}\)——比光速每秒慢约 \(10^{-15}\ \mathrm{m}\)。这个粒子如果与一个光子赛跑，跑完 1 光年才落后几毫米。</p>
+
+<p>课件还算了一笔账：要在实验室里用 \(1.5\ \mathrm{V}\) 的干电池串联加速到 \(3.2\times10^{20}\ \mathrm{eV}\)，需要约 \(2\times10^{20}\) 节电池；每节 5 cm，总长 \(10^{21}\ \mathrm{cm}\)，是地日距离（\(1.5\times10^{13}\ \mathrm{cm}\)）的 \(6.6\times10^{7}\) 倍。这就是为什么这类粒子只能来自天体——它们是天然的超级加速器。</p>
+
+<p>而它们的来源，至今是未解之谜（“膝区”\(10^{15}\ \mathrm{eV}\)、“踝区”\(10^{18}\ \mathrm{eV}\)、GZK 截断 \(5\times10^{19}\ \mathrm{eV}\) 三个结构都还没有公认的动力学解释）。这是现代天体物理最重要的开放问题之一。</p>
+
+<h4>18.5　固定靶 vs 对撞机：为什么我们要造对撞机</h4>
+<p>考虑用高能粒子碰撞产生新粒子。两种方案：</p>
+
+<p><strong>（a）打静止靶。</strong> 入射粒子静质量 \(m_0\)、动能 \(E_k\)，靶粒子静质量 \(m_0\) 且静止。碰撞后合成一个静质量 \(M_0\) 的复合粒子。由能量与动量守恒：</p>
+
+<div class="eq">$$p^{2}c^{2}=E_k^{2}+2m_0c^{2}E_k,\qquad \left(E_k+2m_0c^{2}\right)^{2}=p^{2}c^{2}+M_0^{2}c^{4}$$</div>
+
+<p>消去 \(p^{2}c^{2}\)：</p>
+
+<div class="eq"><span class="tag">(18.3)</span>$$M_0^{2}=4m_0^{2}+\frac{2m_0E_k}{c^{2}}\;\Longrightarrow\;M_0=2m_0\sqrt{1+\frac{E_k}{2m_0c^{2}}}$$</div>
+
+<p><strong>（b）对撞。</strong> 两个相同粒子以相同能量迎头相撞，总动量为零。则复合粒子的静能就是总能量：</p>
+
+<div class="eq"><span class="tag">(18.4)</span>$$M_0c^{2}=2\left(m_0c^{2}+E_k\right)\;\Longrightarrow\;M_0=2m_0+\frac{2E_k}{c^{2}}$$</div>
+
+<p>比较 (18.3) 与 (18.4)：固定靶的 \(M_0\propto\sqrt{E_k}\)，对撞机的 \(M_0\propto E_k\)。<strong>能量越高，对撞机的优势越压倒性。</strong></p>
+
+<div class="box demo">
+<span class="bt">工程含义 · 为什么 LHC 是环形对撞机</span>
+<p>用 (18.3) 估算：若要用固定靶产生 \(M_0=2m_0\)（仅仅“造出一个和自己一样重的粒子”），需要 \(E_k=0\)；要产生 \(M_0=10m_0\)，需要 \(E_k=48m_0c^{2}\)。而对撞机只要 \(E_k=4m_0c^{2}\)——<strong>省了 12 倍</strong>。要产生 \(M_0=100m_0\)，固定靶需要 \(E_k\approx5000m_0c^{2}\)，对撞机只要 \(49m_0c^{2}\)——<strong>省了 100 倍</strong>。</p>
+<p>这就是为什么 20 世纪 70 年代以后，高能物理全面转向对撞机：<em>不是因为对撞机“更先进”，而是因为固定靶在能量效率上是平方根劣势</em>。物理学的发展方向，有时是由一个初等代数式决定的。</p>
+</div>
+
+<div class="box warn">
+<span class="bt">常见误区 · “碰撞中动能全部变成了静质量”</span>
+<p>只在<strong>对撞机</strong>（总动量为零）的情形下成立。在固定靶情形下，复合粒子必须带着入射粒子的动量继续前进，因此必然带走一部分动能——这部分能量“浪费”在整体平动上了（课件原话）。所以 \(M_0\lt 2m_0+2E_k/c^{2}\)。</p>
+<p>这一点用四维语言看最清楚：能用于产生新粒子的能量是<strong>质心系总能量</strong> \(\sqrt{s}\)，而不是实验室系的能量。\(\sqrt{s}\) 才是不变量。</p>
+</div>
+
+<h3 class="sec"><span class="num">19</span>相对论的影响与不变量</h3>
+
+<h4>19.1　三个层面的影响</h4>
+<table>
+<caption>表 2-3　爱因斯坦狭义相对论的影响（课件 p.58–72 整理）</caption>
+<thead><tr><th style="width:16%">层面</th><th style="width:26%">具体影响</th><th>核心内容</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><strong>物理学革命</strong></td><td>推翻经典时空观</td><td>时间与空间是相对的，交织为四维时空，不再是绝对、独立的背景；其测量依赖观察者的运动状态与引力场。</td></tr>
+<tr><td>揭示质能等价</td><td>\(E=mc^{2}\) 表明质量是能量的一种集中形式，从理论上解释了核能（裂变与聚变）的来源。</td></tr>
+<tr><td rowspan="2"><strong>技术应用</strong></td><td>全球定位系统</td><td>必须同时修正：狭义效应（卫星钟因高速而慢）与广义效应（卫星钟因引力弱而快）。不修正则每天累积超过 10 km 的定位误差。</td></tr>
+<tr><td>核能与粒子物理</td><td>为核电站与核武器的能量释放提供基本解释；粒子的相对论质量增长是加速器中实现高能碰撞的关键。</td></tr>
+<tr><td rowspan="2"><strong>哲学与文化</strong></td><td>挑战绝对真理</td><td>确立了“视角”的核心地位，表明测量依赖参考系，从而挑战了关于绝对空间、绝对时间、绝对真理的哲学观念。</td></tr>
+<tr><td>激发科学与艺术想象</td><td>时间旅行、弯曲空间、黑洞等概念成为无数科幻作品与电影的灵感来源（如《星际穿越》），深刻影响了流行文化。</td></tr>
+</tbody>
+</table>
+
+<h4>19.2　不变量与四矢量</h4>
+<p>定义：<strong>在洛伦兹变换下不改变的量，称为洛伦兹变换不变量</strong>（invariant）。洛伦兹协变矢量（四矢量）的分量平方和，是洛伦兹不变量。</p>
+
+<p>最基础的例子是事件时空坐标：</p>
+
+<div class="eq"><span class="tag">(19.1)</span>$$x'^{2}+y'^{2}+z'^{2}-c^{2}t'^{2}=x^{2}+y^{2}+z^{2}-c^{2}t^{2}$$</div>
+
+<p>用虚数记号 \(x_4=ict\)，可以写成更紧凑的形式：</p>
+
+<div class="eq">$$x'^{2}_{1}+x'^{2}_{2}+x'^{2}_{3}+x'^{2}_{4}=x^{2}_{1}+x^{2}_{2}+x^{2}_{3}+x^{2}_{4}$$</div>
+
+<p>变换矩阵为</p>
+
+<div class="eq">$$\begin{pmatrix}x'_1\\x'_2\\x'_3\\x'_4\end{pmatrix}=\begin{pmatrix}\gamma&0&0&i\beta\gamma\\0&1&0&0\\0&0&1&0\\-i\beta\gamma&0&0&\gamma\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}$$</div>
+
+<p>验证的方法极其简单：矩阵 \(L\) 满足 \(L^{T}L=I\)（正交性），于是 \(\mathbf{x}'^{T}\mathbf{x}'=\mathbf{x}^{T}L^{T}L\mathbf{x}=\mathbf{x}^{T}\mathbf{x}\)。这就是“不变量”的代数本质：<strong>变换矩阵是正交的</strong>。换个说法：洛伦兹变换是四维空间里的“旋转”，而旋转当然保持长度不变。</p>
+
+<h4>19.3　两事件的“间隔”</h4>
+<p>对事件 1 \((x_1,y_1,z_1,ict_1)\) 与事件 2 \((x_2,y_2,z_2,ict_2)\)，定义<strong>间隔</strong>：</p>
+
+<div class="eq"><span class="tag">(19.2)</span>$$\Delta S^{2}=c^{2}\Delta t^{2}-\left(\Delta x^{2}+\Delta y^{2}+\Delta z^{2}\right)=c^{2}\Delta t^{2}-\Delta r^{2}$$</div>
+
+<p>间隔是不变量：\(\Delta S'^{2}=\Delta S^{2}\)。为什么？因为 \((\Delta x,\Delta y,\Delta z,i c\Delta t)\) 是一个洛伦兹协变矢量，其分量平方和当然是标量。</p>
+
+<table>
+<caption>表 2-4　间隔的三种特殊情形</caption>
+<thead><tr><th style="width:30%">情形</th><th style="width:26%">间隔</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>同地相继发生的两事件</td><td>\(\Delta S^{2}=c^{2}\Delta\tau^{2}\)</td><td><strong>原时</strong>（固有时）\(\Delta\tau\) 是不变量。这是“时间膨胀”的几何表述。</td></tr>
+<tr><td>异地同时发生的两事件</td><td>\(\Delta S^{2}=-\Delta r^{2}\)</td><td>间隔为负（类空）。<strong>固有长度</strong>是类空间隔的度量。</td></tr>
+<tr><td>用光信号联系的两事件</td><td>\(\Delta S^{2}=0\)</td><td>类光（零间隔）。光锥面上的事件。</td></tr>
+</tbody>
+</table>
+
+<div class="box demo">
+<span class="bt">一个统一的图像 · 三种间隔 = 三种“距离”</span>
+<p>把 (19.2) 改写成一句格言：<strong>时空里只有三种“距离”——类时的（可以用钟量）、类空的（可以用尺量）、类光的（两者都量不到）</strong>。相对论的全部运动学，就是这三种距离之间的换算关系。</p>
+<p>而“三种距离”的界限，由 \(c\) 划定。所以 \(c\) 的真正身份是<em>时空度规里的那个负号</em>：它决定了时间与空间在“距离”里的相对权重。用自然单位 \(c=1\)，时空就变成一块普通的四维欧氏空间（只是度规号差为 \((-,+,+,+)\)），而“光速”这个概念就消失了——因为光只是在“零距离”上运动的东西。</p>
+</div>
+
+<!-- ================= 第三篇 ================= -->
+<h2 class="part">Part III · Early Explorations in Quantum Mechanics</h2>
+<h3 class="parttitle">第三篇　量子的黎明</h3>
+<div class="partline"></div>
+
+<p class="lede">这一篇的叙事结构和第一篇惊人地相似：<strong>一个实验事实（黑体谱）逼迫一个旧假设（能量连续）退场，代价是引入一个全新的常数</strong>。区别在于，相对论是一场“一个人的革命”，量子论则是一场持续 25 年的接力——普朗克（1900）只敢把量子化限制在“腔壁振子”上，爱因斯坦（1905）把它推到光本身，康普顿（1923）把它推到动量，玻尔（1913）把它推到原子内部。每一步都有人反对，每一步都被实验逼着往前走。</p>
+
+<h3 class="sec"><span class="num">20</span>经典物理的版图与两朵乌云</h3>
+
+<h4>20.1　四根柱子</h4>
+<table>
+<caption>表 3-1　19 世纪末经典物理的版图</caption>
+<thead><tr><th style="width:34%">现象领域</th><th style="width:30%">理论</th><th>核心对象</th></tr></thead>
+<tbody>
+<tr><td>机械运动</td><td>牛顿力学</td><td>质点、刚体、连续介质</td></tr>
+<tr><td>光学现象</td><td>波动光学</td><td>以太中的横波、干涉、衍射</td></tr>
+<tr><td>电磁现象</td><td>麦克斯韦方程组</td><td>场、电磁波</td></tr>
+<tr><td>热运动</td><td>热力学 + 统计物理</td><td>分子、熵、配分函数</td></tr>
+</tbody>
+</table>
+
+<p>这四套理论合起来，加上“绝对时空”与“能量连续”两条地基，构成了开尔文所说的“物理学晴空”。但晴空上有两朵“乌云”——它们不是细节瑕疵，而是<strong>两套理论在边界处的互相矛盾</strong>：</p>
+
+<ul>
+<li><strong>乌云一（相对论侧）</strong>：迈克耳孙–莫雷实验 → 光速与参考系无关 → 伽利略变换失效 → <em>第一篇</em>。</li>
+<li><strong>乌云二（量子侧）</strong>：黑体辐射的紫外灾难 → 能量必须量子化 → <em>本篇</em>。</li>
+</ul>
+
+<div class="box view">
+<span class="bt">多维视角 · 两朵乌云的位置不同</span>
+<p>注意两朵乌云“打”在什么地方：</p>
+<ul style="margin-bottom:0">
+<li>第一朵打在<strong>运动学</strong>上——它说的是“你对时间空间的描述方式错了”。所以相对论要做的是<em>重建坐标</em>，代价是时空观。</li>
+<li>第二朵打在<strong>统计物理 + 电磁学的交界</strong>上——它说的是“你对能量的统计方式错了”。所以量子论要做的是<em>重建态空间</em>，代价是“物理量可以取连续值”这个信念。</li>
+</ul>
+<p>这个区分解释了为什么相对论在 1905 年就基本完成（一个人、一年、一套自洽的公理体系），而量子论从 1900 拖到 1927 才成形（几十人、二十七年、无数次的“补丁”）。<strong>坐标可以一次性重写，但“态”这个概念需要全新的数学。</strong></p>
+</div>
+
+<h3 class="sec"><span class="num">21</span>热辐射与黑体</h3>
+
+<h4>21.1　热辐射</h4>
+<p><strong>定义</strong>：热辐射是物质中的分子与原子因<strong>热激发</strong>而发出的电磁辐射。任何物体在任何温度下都在发出热辐射。物体与辐射的相互作用有四种渠道：入射（incidence）、反射（reflection）、透射（transmission）、吸收（absorption）。</p>
+
+<p><strong>平衡热辐射</strong>：当辐射与吸收达到平衡时，物体温度保持不变，这种状态下的热辐射称为平衡热辐射。这时“发出”与“吸收”的速率相等，谱分布不再随时间变。</p>
+
+<p><strong>两条基本特征</strong>：</p>
+<ol>
+<li>一切物体在任何温度下都发射热辐射；</li>
+<li>温度越高 \(\Rightarrow\) 发射的总能量越大 \(\Rightarrow\) 电磁波的波长越短。</li>
+</ol>
+
+<h4>21.2　绝对黑体</h4>
+<p><strong>绝对黑体</strong>（absolute blackbody）：能吸收<em>任何波长</em>的全部入射电磁辐射，既无反射也无透射的物体。注意这个定义说的是“吸收率 = 1”，不是说“看起来黑”——一个空腔上的小孔在可见光下看起来是黑的，但它内部可以亮得刺眼。</p>
+
+<div class="box demo">
+<span class="bt">实验事实 · 黑体辐射的“普适性”</span>
+<p>处于热平衡的空腔辐射，其能量密度按波长的分布曲线的<strong>形状与位置只取决于黑体的绝对温度 \(T\)</strong>，<em>与黑体的形状、材料无关</em>。</p>
+<p>这句话是整个量子论的起点。请体会它的分量：一个由任意材料做成的任意形状的空腔，其辐射谱竟然是<strong>普适的</strong>——只由一个数字 \(T\) 决定。这意味着背后必然有一条不依赖物质细节的普适定律。<em>物理学家最兴奋的时刻，就是发现某个复杂系统的行为只由一个参数控制。</em></p>
+</div>
+
+<h4>21.3　两个“真实”的黑体</h4>
+<ul>
+<li><strong>太阳</strong>：表面温度约 \(6000\ \mathrm{K}\)，其连续谱非常接近黑体辐射。太阳光谱里有 1000 多条吸收线（夫琅禾费线），是外层大气吸收造成的“缺口”，但底下的连续背景就是黑体谱。 Ångström 在 19 世纪绘制的太阳光谱曾是波长测量的权威标准。</li>
+<li><strong>宇宙微波背景</strong>（CMB）：\(T=2.725\ \mathrm{K}\)，是已知<strong>最完美的黑体谱</strong>——偏离黑体小于 \(10^{-4}\)。这是大爆炸理论的支柱证据之一。</li>
+</ul>
+
+<p>课件的“太阳光谱测量”装置值得一看：光阑 \(\to\) 三棱镜（或光栅）\(\to\) 全息干板。这就是 19 世纪的光谱学：把白光拆开，看哪里缺了线。而正是这些“缺失的线”，在 30 年后变成了玻尔模型的判决性证据（第 28 节）。</p>
+
+<h3 class="sec"><span class="num">22</span>两条黑体定律：斯特藩–玻尔兹曼与维恩位移</h3>
+
+<h4>22.1　斯特藩–玻尔兹曼定律</h4>
+<p>把谱辐射亮度 \(M_{B\lambda}(T)\) 对全部波长积分，得到单位面积的总辐射功率：</p>
+
+<div class="eq"><span class="tag">(22.1)</span>$$P=\int_{0}^{\infty}M_{B\lambda}(T)\,d\lambda=\sigma\varepsilon AT^{4}$$</div>
+
+<p>其中 \(\sigma=5.67\times10^{-8}\ \mathrm{W/(m^{2}\cdot K^{4})}\) 是<strong>斯特藩–玻尔兹曼常数</strong>，\(\varepsilon\) 是辐射表面的<strong>发射率</strong>（理想黑体 \(\varepsilon=1\)），\(A\) 是辐射体面积，\(T\) 是绝对温度。</p>
+
+<p>这个 \(T^{4}\) 极其陡峭：温度翻倍，辐射功率变成 16 倍。它是恒星光度、红外测温、地球气候能量平衡的基础。</p>
+
+<h4>22.2　维恩位移定律</h4>
+<p>谱辐射亮度的<strong>峰值波长</strong> \(\lambda_m\) 与温度成反比：</p>
+
+<div class="eq"><span class="tag">(22.2)</span>$$\lambda_mT=b=2.898\times10^{-3}\ \mathrm{m\cdot K}$$</div>
+
+<p>由普朗克公式对 \(\lambda\) 求导并令其为零可以得到，过程中会出现超越方程 \(5e^{-x}+x=5\)，其解 \(x=4.965\)，于是</p>
+
+<div class="eq">$$\lambda_mT=\frac{hc}{4.965k}=2.898\times10^{-3}\ \mathrm{m\cdot K}$$</div>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 用维恩定律做几个心算</span>
+<ul style="margin-bottom:0">
+<li><strong>太阳</strong>（\(T\approx5800\ \mathrm{K}\)）：\(\lambda_m\approx500\ \mathrm{nm}\)，落在<strong>绿光</strong>。人眼对绿光最敏感，这不是巧合——进化把敏感的峰值调到了恒星谱的峰值上。</li>
+<li><strong>人体</strong>（\(T\approx310\ \mathrm{K}\)）：\(\lambda_m\approx9.3\ \mu\mathrm{m}\)，远红外。这就是红外热像仪的工作波段。</li>
+<li><strong>白炽灯钨丝</strong>（\(T\approx2800\ \mathrm{K}\)）：\(\lambda_m\approx1.0\ \mu\mathrm{m}\)，近红外。所以白炽灯 90% 以上的能量变成了热而不是光——这就是它被 LED 取代的物理原因。</li>
+<li><strong>CMB</strong>（\(T=2.725\ \mathrm{K}\)）：\(\lambda_m\approx1.06\ \mathrm{mm}\)，微波。所以它叫“微波背景”。</li>
+</ul>
+</div>
+
+<h3 class="sec"><span class="num">23</span>瑞利–金斯、维恩与紫外灾难</h3>
+
+<p>现在进入正题：为什么经典物理算不出这条曲线？历史上先后有两个经典尝试，各自在一端成功、在另一端惨败。这个“两端皆输”的局面，正是量子论诞生的产房。</p>
+
+<h4>23.1　瑞利–金斯公式（长波端对，短波端灾难）</h4>
+<p>由<strong>能量均分定理</strong>与电磁理论（驻波法）导出。思路是：（i）数出空腔中频率在 \(\nu\) 到 \(\nu+d\nu\) 之间的驻波模式数，得 \(8\pi\nu^{2}/c^{3}\)；（ii）每个模式按能量均分定理分到 \(kT\) 的平均能量。相乘即得</p>
+
+<div class="eq"><span class="tag">(23.1)</span>$$\rho(\nu,T)\,d\nu=\frac{8\pi\nu^{2}}{c^{3}}kT\,d\nu$$</div>
+
+<p>其中 \(\rho(\nu,T)\) 是<strong>谱能量密度</strong>（单位体积、单位频率间隔内的电磁辐射能量）。</p>
+
+<p><strong>符合之处</strong>：长波（低频）区域与实验符合得很好。<br>
+<strong>失败之处</strong>：短波（高频）区域严重偏离；而且当 \(\nu\to\infty\) 时 \(\rho\to\infty\)，总能量密度 \(\int_0^\infty\rho\,d\nu=\infty\)——<strong>发散</strong>。</p>
+
+<div class="box warn">
+<span class="bt">“紫外灾难”（Ultraviolet Catastrophe）</span>
+<p>按 (23.1)，空腔里高频模式的数目按 \(\nu^{2}\) 增长，而每个模式都分到 \(kT\) 的能量（不管频率多高）。于是总能量无穷大。物理上这意味着：<em>任何有温度的物体都会瞬间辐射出无穷多的紫外线和 X 射线，把周围一切烧掉。</em></p>
+<p>现实当然不是这样。这个矛盾被称为<strong>紫外灾难</strong>——它是 20 世纪初物理学最尖锐的危机。请注意它的性质：<strong>不是“算得不准”，而是“理论自身发散”</strong>。瑞利–金斯公式的所有前提（电磁学 + 能量均分）都是当时公认正确的，所以问题一定出在某个<em>被当成天经地义</em>的假设上。那个假设就是：<strong>振子的能量可以连续取任意值</strong>。</p>
+</div>
+
+<h4>23.2　维恩公式（短波端对，长波端偏）</h4>
+<p>1896 年，维恩由经典热力学（而非统计力学）导出一个半经验公式，形如</p>
+
+<div class="eq"><span class="tag">(23.2)</span>$$M_{B\lambda}(T)=\frac{C_1}{\lambda^{5}}e^{-C_2/(\lambda T)}$$</div>
+
+<p><strong>符合之处</strong>：短波区域与实验符合得很好。<br>
+<strong>失败之处</strong>：长波区域系统性偏低。</p>
+
+<p>于是我们面对一个尴尬的局面：瑞利–金斯在长波对、短波错；维恩在短波对、长波错。<strong>实验曲线是这两条曲线的“拼接”</strong>——两端各自被一个公式描述，中间没有一个统一的理论。</p>
+
+<div class="box view">
+<span class="bt">多维视角 · 这种“两端各对一半”的局面意味着什么</span>
+<p>在物理学史上，这是一个非常典型的信号：<strong>两个极限公式都“几乎对”，说明真公式一定同时包含它们作为极限</strong>。这与相对论的情形完全平行——伽利略变换在 \(v\ll c\) 时对，麦克斯韦方程在光速上对，真公式（洛伦兹变换）把两者都包含为极限。</p>
+<p>所以普朗克的目标从一开始就很明确：<em>找一个函数，在 \(h\nu\ll kT\) 时退回瑞利–金斯，在 \(h\nu\gg kT\) 时退回维恩</em>。他找到了。而且找到之后发现，这个函数只有一种自然的物理解释——<strong>能量是一份一份的</strong>。</p>
+<p>这就是理论物理学最迷人的工作方式：<em>先让数学自洽，再让物理跟上</em>。普朗克本人花了十几年都不相信自己的结论，但数学不给他退路。</p>
+</div>
+
+<h3 class="sec"><span class="num">24</span>普朗克公式与能量量子化</h3>
+
+<h4>24.1　普朗克公式（1900）</h4>
+<div class="eq"><span class="tag">(24.1)</span>$$\rho(\nu,T)=\frac{8\pi h\nu^{3}}{c^{3}}\cdot\frac{1}{e^{h\nu/kT}-1}$$</div>
+
+<p>按波长写的谱辐射亮度：</p>
+
+<div class="eq"><span class="tag">(24.2)</span>$$M_{B\lambda}(T)=\frac{2\pi hc^{2}}{\lambda^{5}}\cdot\frac{1}{e^{hc/\lambda kT}-1}$$</div>
+
+<p>其中 \(h=6.626\times10^{-34}\ \mathrm{J\cdot s}\) 是<strong>普朗克常数</strong>。这个公式与实验曲线完美吻合，跨越几十个数量级的频率范围。</p>
+
+<h4>24.2　普朗克的假设与推导要点</h4>
+<p>把黑体建模为一组<strong>连续振动的带电谐振子</strong>。普朗克做了两个关键的、在当时看来“离经叛道”的假设：</p>
+
+<ol>
+<li><strong>能量量子化</strong>：这些振子的能量是<strong>离散</strong>的（不是连续的），只能取 \(\varepsilon,2\varepsilon,3\varepsilon,\dots,n\varepsilon\)，其中 \(\varepsilon=h\nu\)。这些离散值称为振子的<strong>能级</strong>。</li>
+<li><strong>交换量子化</strong>：黑体与辐射场之间的能量交换只能以 \(h\nu\) 为<strong>单位</strong>进行——黑体对电磁辐射的吸收或发射是量子化的。</li>
+</ol>
+
+<p>在这两个假设下，用统计物理（玻尔兹曼分布）算振子的平均能量。由配分函数</p>
+
+<div class="eq">$$Z=\sum_{n=0}^{\infty}e^{-nh\nu/kT}=\frac{1}{1-e^{-h\nu/kT}}$$</div>
+
+<p>得平均能量</p>
+
+<div class="eq">$$\bar{\varepsilon}=\frac{\sum_n nh\nu\,e^{-nh\nu/kT}}{\sum_n e^{-nh\nu/kT}}=\frac{h\nu}{e^{h\nu/kT}-1}$$</div>
+
+<p>再乘以模式密度 \(8\pi\nu^{2}/c^{3}\)，即得 (24.1)。<strong>注意与瑞利–金斯的差别只在一处</strong>：那里每个模式分到 \(kT\)，这里分到 \(\dfrac{h\nu}{e^{h\nu/kT}-1}\)。当 \(h\nu\ll kT\) 时，后者 \(\to kT\)——经典结果自动恢复。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 为什么“高频模式”被冻死了</span>
+<p>这是理解量子化如何解决紫外灾难的<strong>关键</strong>。看平均能量 \(\bar\varepsilon\) 的行为：</p>
+<ul>
+<li>\(h\nu\ll kT\)：\(\bar\varepsilon\approx kT\)，与频率无关。低频模式按经典方式被激发。</li>
+<li>\(h\nu\gg kT\)：\(\bar\varepsilon\approx h\nu\,e^{-h\nu/kT}\to0\)，<strong>指数压低</strong>。高频模式“付不起” \(h\nu\) 这笔能量，于是被热浴“冻结”（frozen out）。</li>
+</ul>
+<p>所以总能量 \(\int\rho\,d\nu\) 收敛。紫外灾难的根源不是“模式太多”，而是“每个模式都被强行分到 \(kT\)”——这个“强行”来自能量连续的假设。量子化把高频模式的能量门槛抬到了 \(kT\) 之上，灾难就消失了。</p>
+<p>这个“冻结”机制在物理学里反复出现：固体的比热在低温下降（爱因斯坦模型、德拜模型）、半导体载流子冻结、早期宇宙中大质量粒子的丰度压低——都是同一个 \(\exp(-E/kT)\) 因子在起作用。<strong>只要某个自由度的激发能远大于 \(kT\)，它就不参与热运动。</strong></p>
+</div>
+
+<h4>24.3　三个公式的关系</h4>
+<p>维恩公式与瑞利–金斯公式都是<strong>普朗克公式的特例</strong>：</p>
+
+<table>
+<caption>表 3-2　普朗克公式的两个极限</caption>
+<thead><tr><th style="width:22%">极限</th><th style="width:26%">数学</th><th>退化结果</th></tr></thead>
+<tbody>
+<tr><td><strong>短波 / 低频</strong></td><td>\(h\nu\ll kT\)，\(e^{x}-1\approx x\)</td><td>\(\rho\approx\dfrac{8\pi h\nu^{3}}{c^{3}}\cdot\dfrac{kT}{h\nu}=\dfrac{8\pi\nu^{2}}{c^{3}}kT\)：<strong>瑞利–金斯</strong></td></tr>
+<tr><td><strong>长波 / 高频</strong></td><td>\(h\nu\gg kT\)，\(e^{x}-1\approx e^{x}\)</td><td>\(\rho\approx\dfrac{8\pi h\nu^{3}}{c^{3}}e^{-h\nu/kT}\)：<strong>维恩</strong></td></tr>
+</tbody>
+</table>
+
+<p>这句话可以当成一个范本记住：<strong>一个正确的新理论，必须把两个“半对的”旧理论都包含为极限</strong>。这是判断一个理论是否可信的最实用标准。</p>
+
+<h4>24.4　量子假设的意义</h4>
+<ol>
+<li>这是人类<strong>第一次</strong>提出微观粒子的能量是量子化的，打破了经典物理“能量连续”的观念，直接推动了量子力学的诞生。</li>
+<li>量子概念提出五年后，爱因斯坦认识到它的科学价值，并成功用于解释<strong>固体比热</strong>与<strong>光电效应</strong>。</li>
+</ol>
+
+<div class="box warn">
+<span class="bt">历史细节 · 普朗克自己并不相信它</span>
+<p>普朗克把量子化称为“绝望之举”（<em>eine verzweifelte Tat</em>），并在此后十几年里反复尝试用经典方式绕开它。他 1918 年获诺贝尔奖，但直到晚年仍对量子力学的哥本哈根诠释感到不适。这个细节值得记住：<strong>理论的创造者不必是理论的信徒</strong>。科学的推进靠的是“数学不允许你退回去”，而不是“某个人想通了”。</p>
+</div>
+
+<h3 class="sec"><span class="num">25</span>光的波粒二象性</h3>
+
+<p>在进入光电效应之前，先把“光子”这个对象的<strong>相对论属性</strong>摆清楚。这是第二篇与第三篇的交汇点，也是很多教材略过的地方。</p>
+
+<h4>25.1　光子的四个量</h4>
+<p>由 \(E=mc^{2}\) 与 \(m_0=0\)：</p>
+
+<div class="eq"><span class="tag">(25.1)</span>$$E=m_\varphi c^{2}=h\nu=\frac{hc}{\lambda},\qquad m_0=0$$</div>
+
+<div class="eq"><span class="tag">(25.2)</span>$$m_\varphi=\frac{h\nu}{c^{2}}=\frac{h}{c\lambda}\quad\text{（相对论质量）},\qquad p=m_\varphi c=\frac{h\nu}{c}=\frac{h}{\lambda}$$</div>
+
+<table>
+<caption>表 3-3　光子的基本属性</caption>
+<thead><tr><th style="width:26%">量</th><th style="width:34%">表达式</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>能量</td><td>\(E=h\nu=hc/\lambda\)</td><td>与频率成正比，与波长成反比。</td></tr>
+<tr><td>静质量</td><td>\(m_0=0\)</td><td>所以光子永远以 \(c\) 运动，不能静止。</td></tr>
+<tr><td>相对论质量</td><td>\(m_\varphi=h\nu/c^{2}\)</td><td>“等效质量”，用于引力效应估算（如光线偏折）。</td></tr>
+<tr><td>动量</td><td>\(p=h/\lambda=h\nu/c\)</td><td>与 \(E=pc\) 自洽（第二篇 18.2 的零质量极限）。</td></tr>
+</tbody>
+</table>
+
+<div class="box demo">
+<span class="bt">自洽性检验：\(E=pc\) 与 \(p=h/\lambda\) 是否一致？</span>
+<p>由 (18.1) 取 \(m_0=0\) 得 \(E=pc\)。代入 \(p=h/\lambda\)：\(E=hc/\lambda=h\nu\)。✓ 完全自洽。</p>
+<p>这个检验看似平凡，其实是<strong>两个独立革命的接口</strong>：左边是相对论的 \(E=pc\)，右边是量子论的 \(p=h/\lambda\)。两条公式都成立，说明光子的四维动量 \((E/c,\mathbf{p})\) 是一个合法的类光矢量。换句话说——<strong>相对论和量子论在光子上第一次握手，而且没有打架</strong>。</p>
+</div>
+
+<h4>25.2　波粒二象性</h4>
+<p>光同时表现出<strong>波动性</strong>（干涉、衍射、偏振——需要“场”的语言）与<strong>粒子性</strong>（光电效应、康普顿散射——需要“量子”的语言）。这两种描述不是“有时这样有时那样”的实用主义妥协，而是<strong>同一个对象的两个互补侧面</strong>。</p>
+
+<div class="box view">
+<span class="bt">多维视角 · “二象性”不是“两种东西”</span>
+<p>初学者常把波粒二象性理解成“光是个变形金刚，做干涉实验时变成波，做光电实验时变成粒子”。这个理解是错的，而且会导致后面学量子力学时的根本性困惑。</p>
+<p>更准确的说法是：<strong>光是一个量子对象，它的行为无法用“波”或“粒子”任何一个经典范畴完整描述</strong>。“波”和“粒子”是我们从经典物理借来的两个<em>隐喻</em>，它们各自能覆盖一部分实验事实，但都不能覆盖全部。真正的描述需要新的数学（态矢量、算符），而“波粒二象性”只是这个新数学在经典语言里的<em>投影</em>。</p>
+<p>玻尔的“互补原理”（complementarity）说的就是这件事：波动性与粒子性是<strong>互斥且互补</strong>的——你不能在同一次测量中同时看到两者（这也是不确定性原理的一种表述）。第九章只走到“二象性”这一步，1925 年之后的量子力学才把它变成形式体系。</p>
+</div>
+
+<h3 class="sec"><span class="num">26</span>光电效应：三条经典预言全错</h3>
+
+<h4>26.1　现象与四条实验规律</h4>
+<p><strong>定义</strong>：光照射金属表面时，电子从表面逸出的现象称为光电效应，逸出的电子称为<strong>光电子</strong>。</p>
+
+<table>
+<caption>表 3-4　光电效应的四条实验规律</caption>
+<thead><tr><th style="width:26%">规律</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><strong>① 存在截止频率</strong></td><td>只有入射光频率 \(\nu\gt\nu_0\) 时才逸出光电子；\(\nu_0=A/h\)，称为<strong>截止频率</strong>（threshold frequency），\(A\) 为金属的<strong>逸出功</strong>（work function）。</td></tr>
+<tr><td><strong>② 瞬时性</strong></td><td>电子吸收光子后立即逸出，延迟不超过 \(10^{-9}\ \mathrm{s}\)，与光强无关。</td></tr>
+<tr><td><strong>③ 饱和电流</strong></td><td>光强 \(I=Nh\nu\)；光强越大 \(\to\) 光子数越多 \(\to\) 光电子数越多 \(\to\) 饱和电流 \(i_s\) 越大。即 \(i_s\propto\) 光电子数 \(\propto I\)。</td></tr>
+<tr><td><strong>④ 最大初动能</strong></td><td>\(E_{k\max}=h\nu-A\)，与频率成<strong>线性</strong>关系，<strong>与光强无关</strong>。</td></tr>
+</tbody>
+</table>
+
+<p>实验上用<strong>遏止电压</strong>（stopping potential）\(U_a\) 测量最大初动能：\(eU_a=E_{k\max}\)。</p>
+
+<h4>26.2　经典理论的三处失败</h4>
+<table>
+<caption>表 3-5　经典预言 vs 实验结果（课件 p.29）</caption>
+<thead><tr><th style="width:24%">方面</th><th style="width:38%">经典物理的预言</th><th>实验结果</th></tr></thead>
+<tbody>
+<tr><td><strong>截止频率</strong></td><td>不存在截止频率。能量可以随时间累积，只要照得够久，总能攒够逸出功。</td><td><strong>存在</strong>：\(\nu\ge\nu_0\) 才逸出。低于 \(\nu_0\) 时，无论照多久、光多强，一个电子也不出。</td></tr>
+<tr><td><strong>发射时间</strong></td><td>光强较弱时需要较长的时间延迟（“积累”）。</td><td><strong>瞬时</strong>（\(\le10^{-9}\ \mathrm{s}\)）。</td></tr>
+<tr><td><strong>最大初动能</strong></td><td>与<strong>光强</strong>成正比（光越强，电场越大，电子被“推”得越快）。</td><td>与<strong>频率</strong> \(\nu\) 成正比，与光强<strong>无关</strong>。</td></tr>
+</tbody>
+</table>
+
+<h4>26.3　爱因斯坦的解释（1905）</h4>
+<p>受普朗克量子假设启发，爱因斯坦提出：</p>
+<ul>
+<li>光的能量是<strong>量子化</strong>的，分成“光量子”（光子），每个能量 \(E=h\nu\)。</li>
+<li>电子<strong>一次只吸收一个光子</strong>（只能整份吸收），用它来克服金属的逸出功 \(A\) 并逃逸。</li>
+</ul>
+
+<div class="eq"><span class="tag">(26.1)</span>$$h\nu=\frac12mv_m^{2}+A=E_{k\max}+E_0$$</div>
+
+<p>其中 \(E_{k\max}=\frac12mv_m^{2}\) 是光电子的最大初动能，\(A=E_0\) 是金属的逸出功。这个方程叫<strong>爱因斯坦光电方程</strong>。</p>
+
+<p>它一举解释全部三条矛盾：</p>
+<ol>
+<li><strong>截止频率</strong>：若 \(h\nu\lt A\)，单个光子“买不起”逸出功，无论来多少个光子都没用——因为电子一次只吃一个。<em>这就是为什么“光强再大也没用”。</em></li>
+<li><strong>瞬时性</strong>：吸收是一个<em>单体碰撞</em>过程，不需要积累。时间尺度是电子与光子的相互作用时间（\(\sim10^{-15}\ \mathrm{s}\)）。</li>
+<li><strong>\(E_{k\max}\propto\nu\)</strong>：由 (26.1) 直接得出，斜率是 \(h\)，截距是 \(-A\)。<em>光强只影响光子数目，不影响单个光子的能量。</em></li>
+</ol>
+
+<div class="box demo">
+<span class="bt">用一张图记住全部</span>
+<p>画 \(E_{k\max}\) 对 \(\nu\) 的图：一条<strong>直线</strong>。斜率 \(=h\)（对<em>所有</em>金属都相同），横轴截距 \(=\nu_0=A/h\)（随金属而变），纵轴截距 \(=-A\)。</p>
+<p>这张图是 20 世纪初最有力的实验之一：<strong>斜率与材料无关</strong>这一点，直接证明了 \(h\) 是一个普适常数，而不是某种材料属性。密立根花了十年做这个实验（1914–1916），本意是“证伪”爱因斯坦，结果把 \(h\) 测到了 0.5% 的精度，反而证实了它。</p>
+</div>
+
+<h4>26.4　应用</h4>
+<ul>
+<li><strong>太阳能电池</strong>（内光电效应）：光子激发半导体中的电子跨越带隙，形成电子–空穴对，被内建电场分离而产生电流。</li>
+<li><strong>光电倍增管</strong>（PMT）：把微弱光信号转成电信号并放大 \(10^{6}\) 倍以上。广泛用于<strong>正电子发射断层成像</strong>（PET）、天文望远镜、粒子探测器。</li>
+<li><strong>CCD / CMOS 图像传感器</strong>：光照射芯片时，感光材料产生电荷并形成图像信息——这就是从胶片到数码成像的转变。手机摄像头每天在用的，就是 1905 年那篇论文。</li>
+</ul>
+
+<h3 class="sec"><span class="num">27</span>康普顿效应：光子动量的判决性证据</h3>
+
+<h4>27.1　实验与三条规律</h4>
+<p>X 射线（\(\lambda=71.1\ \mathrm{pm}\)）射向石墨靶，在不同散射角 \(\phi\) 上测量散射 X 射线的强度与波长。发现三条规律：</p>
+
+<ol>
+<li>散射辐射中出现<strong>两个波长</strong>：\(\lambda_0\)（原波长）与 \(\lambda\)（散射波长），且 \(\lambda\gt\lambda_0\)。</li>
+<li>波长偏移 \(\Delta\lambda=\lambda-\lambda_0\) <strong>随散射角 \(\theta\) 增大而增大</strong>；\(\lambda\) 谱线的强度也随 \(\theta\) 增大。</li>
+<li>\(\Delta\lambda\) <strong>与散射物质无关</strong>。但 \(\lambda_0\) 谱线的强度随散射物质<strong>原子序数</strong>增大而增大，\(\lambda\) 谱线的强度则减小。</li>
+</ol>
+
+<h4>27.2　经典解释为什么必然失败</h4>
+<p>经典（波动）图像：入射电磁波使散射体中的电子作<strong>受迫振动</strong>，振动频率与入射频率相同，于是电子向各方向<strong>发出同频率</strong>的电磁波。</p>
+
+<p>于是经典理论只能预言“散射光波长 = 入射光波长”，<strong>无法解释那个更长的 \(\lambda\) 的存在</strong>。这不是“精度不够”，而是“结构上不可能”——受迫振动的频率永远等于驱动力频率，这是线性振子的基本性质。</p>
+
+<h4>27.3　光子–电子弹性碰撞推导</h4>
+<p>把外层电子（与核结合弱、动能 \(\ll\) 光子能量）近似为<strong>自由、静止</strong>的电子。入射光子与它作<strong>弹性碰撞</strong>：电子吸收一部分能量后反冲，散射光子的能量降低、波长变长。</p>
+
+<p>设入射光子能量 \(hf\)、散射光子 \(hf'\)、电子静质量 \(m_0\)、反冲后洛伦兹因子 \(\gamma\)、反冲动能 \(K\)、反冲角 \(\theta\)、散射角 \(\phi\)。</p>
+
+<p><strong>能量守恒</strong>：</p>
+<div class="eq">$$hf=hf'+K,\qquad K=m_0c^{2}\left(\gamma-1\right)$$</div>
+
+<p><strong>动量守恒</strong>（光子动量 \(h/\lambda\)）：</p>
+<div class="eq">$$x:\quad \frac{h}{\lambda}=\frac{h}{\lambda'}\cos\phi+\gamma m_0v\cos\theta$$</div>
+<div class="eq">$$y:\quad 0=\frac{h}{\lambda'}\sin\phi-\gamma m_0v\sin\theta$$</div>
+
+<p>把两式平方相加消去 \(\theta\)，再用能量关系消去 \(v\)，整理得</p>
+
+<div class="eq"><span class="tag">(27.1)</span>$$\Delta\lambda=\lambda-\lambda_0=\frac{h}{m_0c}\left(1-\cos\phi\right)=\frac{2h}{m_0c}\sin^{2}\frac{\phi}{2}$$</div>
+
+<p>定义<strong>康普顿波长</strong>：</p>
+
+<div class="eq"><span class="tag">(27.2)</span>$$\lambda_C=\frac{h}{m_0c}=2.426\times10^{-12}\ \mathrm{m}=2.426\ \mathrm{pm}$$</div>
+
+<p>则 \(\Delta\lambda=2\lambda_C\sin^{2}(\phi/2)\)。</p>
+
+<h4>27.4　三点必须理解的事</h4>
+<div class="box demo">
+<span class="bt">（1）为什么 \(\Delta\lambda\) 与散射物质无关</span>
+<p>因为 (27.1) 里只出现 <strong>\(h\)、\(m_0\)、\(c\)、\(\phi\)</strong>——全是普适常量与几何量。<em>没有任何材料参数</em>。这是“光子–自由电子二体碰撞”这个模型的直接产物：靶的性质只剩下“电子的质量”。这与光电效应中“斜率 \(h\) 与材料无关”是同一类论证——<strong>普适性本身就是模型正确的最强证据</strong>。</p>
+</div>
+
+<div class="box demo">
+<span class="bt">（2）为什么重元素中 \(\lambda_0\) 占主导</span>
+<p>重元素的内层电子被核<strong>紧紧束缚</strong>，不能当作“自由电子”。光子与整个原子碰撞时，有效质量 \(m\) 近似为<strong>整个原子的质量</strong> \(M\gg m_0\)，于是</p>
+<div class="eq tight">$$\Delta\lambda=\frac{h}{Mc}\left(1-\cos\phi\right)\approx0$$</div>
+<p>波长几乎不变。所以重元素散射谱以 \(\lambda_0\) 为主（相当于“相干散射”/瑞利散射），轻元素才有明显的 \(\lambda\)。这一条正是<strong>吴有训</strong>用精密实验系统验证的：他测了多种元素，证明 \(\lambda_0\) 与 \(\lambda\) 的相对强度随原子序数单调变化。康普顿称他为“我最杰出的学生”。</p>
+</div>
+
+<div class="box demo">
+<span class="bt">（3）为什么康普顿效应比光电效应“更硬”</span>
+<p>光电效应可以用“光的能量量子化”解释，但<em>不能排除</em>某种半经典的“光子有能量但没动量”的模型。康普顿效应不同：它的核心是<strong>动量守恒的矢量性</strong>——散射角 \(\phi\)、反冲角 \(\theta\)、波长偏移三者被一个二维动量三角形锁死。任何“只有能量没有动量”的模型都算不出 \(\Delta\lambda\) 的角度依赖。</p>
+<p>所以康普顿效应是<strong>光子动量的判决性证据</strong>，也是“光量子”从“能量包”升级为“完整粒子”的关键一步。1927 年康普顿获诺贝尔奖。</p>
+</div>
+
+<h3 class="sec"><span class="num">28</span>氢原子光谱与玻尔模型</h3>
+
+<h4>28.1　实验规律：三条</h4>
+<p>氢放电管发出的光经棱镜/光栅分光，得到分立的光谱线。三条经验规律：</p>
+<ol>
+<li>光谱由<strong>分立谱线</strong>组成（不是连续谱）。</li>
+<li>谱线的<strong>波数</strong> \(\tilde\nu=1/\lambda\) 满足</li>
+</ol>
+
+<div class="eq"><span class="tag">(28.1)</span>$$\tilde\nu=\frac{1}{\lambda}=R_H\left(\frac{1}{k^{2}}-\frac{1}{n^{2}}\right),\qquad n=k+1,k+2,\dots$$</div>
+
+<p>其中 \(R_H=1.097\times10^{7}\ \mathrm{m^{-1}}\) 是<strong>氢的里德伯常数</strong>。</p>
+
+<ol start="3">
+<li>按 \(k\) 分组，每组构成一个<strong>线系</strong>：</li>
+</ol>
+
+<table>
+<caption>表 3-6　氢原子光谱的线系</caption>
+<thead><tr><th style="width:14%">\(k\)</th><th style="width:22%">名称</th><th style="width:22%">波段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Lyman 系</td><td>紫外</td><td>\(n=2,3,\dots\) 跃迁到基态。太阳光谱中极强。</td></tr>
+<tr><td>2</td><td>Balmer 系</td><td>可见光</td><td>\(n=3,4,\dots\)。第一条被发现的线系（1885），\(H_\alpha\) 656 nm 是最著名的红线。</td></tr>
+<tr><td>3</td><td>Paschen 系</td><td>红外</td><td>\(n=4,5,\dots\)</td></tr>
+<tr><td>4</td><td>Brackett 系</td><td>远红外</td><td>\(n=5,6,\dots\)</td></tr>
+</tbody>
+</table>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 里德伯公式的“魔术”</span>
+<p>把 (28.1) 改写成</p>
+<div class="eq tight">$$\frac{1}{\lambda}=R_H\left(\frac{1}{k^{2}}-\frac{1}{n^{2}}\right)\;\Longleftrightarrow\;\frac{hc}{\lambda}=R_Hhc\left(\frac{1}{k^{2}}-\frac{1}{n^{2}}\right)$$</div>
+<p>如果定义 \(E_n=-\dfrac{R_Hhc}{n^{2}}\)，则 \(h\nu=E_n-E_k\)。也就是说：<strong>一条纯经验的拟合公式，恰好可以写成“两个能级之差”</strong>。这在 1885 年（巴尔末）是完全无法解释的巧合；在 1913 年（玻尔）成为整个原子理论的基石。</p>
+<p>这个“魔术”的意义在于：<em>实验数据的规律性，往往在暗示一个尚未被发现的底层结构</em>。里德伯公式的 \(1/k^{2}-1/n^{2}\) 形式，等价于说“原子有一组离散的、按 \(1/n^{2}\) 排列的能量台阶”。玻尔要做的，就是解释这些台阶<strong>从哪里来</strong>。</p>
+</div>
+
+<h4>28.2　玻尔的三条假设（1913）</h4>
+<ol>
+<li><strong>定态假设</strong>：电子在特定的圆轨道上运动，这些轨道对应<strong>离散的能量</strong>；在定态中电子<strong>不辐射</strong>电磁波。（这一条直接违背经典电动力学——加速的电荷必须辐射。）</li>
+<li><strong>跃迁假设</strong>：原子在两个定态之间跃迁时，<strong>发射或吸收一个光子</strong>，其能量等于两态能量之差：\(h\nu=E_n-E_k\)。</li>
+<li><strong>角动量量子化假设</strong>：电子轨道角动量 \(L\) 是量子化的，</li>
+</ol>
+
+<div class="eq"><span class="tag">(28.2)</span>$$L=m_evr=n\hbar,\qquad n=1,2,3,\dots,\quad \hbar=\frac{h}{2\pi}$$</div>
+
+<h4>28.3　定量推导</h4>
+<p>由<strong>向心力</strong>（库仑力提供）与角动量量子化两式联立：</p>
+
+<div class="eq">$$\frac{m_ev^{2}}{r}=\frac{1}{4\pi\varepsilon_0}\frac{e^{2}}{r^{2}},\qquad m_evr=n\hbar$$</div>
+
+<p>消去 \(v\)：</p>
+
+<div class="eq"><span class="tag">(28.3)</span>$$r_n=\frac{4\pi\varepsilon_0\hbar^{2}}{m_ee^{2}}n^{2}=n^{2}a_0,\qquad a_0=0.529\ \text{Å}$$</div>
+
+<p>\(a_0\) 称为<strong>玻尔半径</strong>（Bohr radius），是原子物理的天然长度单位。</p>
+
+<p>能量 = 动能 + 势能：</p>
+
+<div class="eq">$$E_n=\frac12m_ev^{2}-\frac{1}{4\pi\varepsilon_0}\frac{e^{2}}{r_n}=-\frac{m_ee^{4}}{2\left(4\pi\varepsilon_0\right)^{2}\hbar^{2}}\cdot\frac{1}{n^{2}}$$</div>
+
+<div class="eq"><span class="tag">(28.4)</span>$$E_n=-\frac{13.6\ \mathrm{eV}}{n^{2}}$$</div>
+
+<p>于是能级为 \(-13.6,-3.40,-1.51,-0.85,\dots\ \mathrm{eV}\)，随 \(n\) 增大而密集，\(n\to\infty\) 时趋于 0（电离）。</p>
+
+<p>把 (28.4) 代入跃迁假设 \(h\nu=E_n-E_k\)，即得里德伯公式，并且<strong>预言了里德伯常数</strong>：</p>
+
+<div class="eq"><span class="tag">(28.5)</span>$$R_H=\frac{m_ee^{4}}{8\varepsilon_0^{2}h^{3}c}=1.097\times10^{7}\ \mathrm{m^{-1}}$$</div>
+
+<p>与实验值的符合程度达到 \(10^{-4}\) 量级。<strong>这是玻尔模型最震撼的时刻</strong>：一个纯理论的表达式，算出了一个纯经验的常数。</p>
+
+<div class="box expand">
+<span class="bt">硬核拓展 · 索末菲的推广</span>
+<p>索末菲（Sommerfeld）把玻尔的量子化条件推广到<strong>多自由度系统</strong>：</p>
+<div class="eq tight">$$\oint p_i\,dq_i=n_ih,\qquad i=1,2,\dots,f$$</div>
+<p>即“每个自由度的作用量积分是 \(h\) 的整数倍”。这允许椭圆轨道（引入角量子数 \(l\)），并自然给出<strong>精细结构</strong>（相对论修正 + 自旋–轨道耦合）。索末菲的推广是“旧量子论”的顶峰，也是它走向尽头的标志——因为这套“把经典轨道量子化”的做法，在氢原子上还能凑合，在多电子原子上就彻底失灵了。</p>
+</div>
+
+<h4>28.4　评价：成就与局限</h4>
+<table>
+<caption>表 3-7　玻尔理论的成败</caption>
+<thead><tr><th style="width:12%"></th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><strong>成功</strong></td><td>
+① 完美解释了氢原子光谱的规律性；<br>
+② 从理论上算出了里德伯常数；<br>
+③ 解释了类氢离子（\(\mathrm{He^{+}}\)、\(\mathrm{Li^{2+}}\)）的光谱；<br>
+④ “能级”这一概念被实验（弗兰克–赫兹实验）直接证实。
+</td></tr>
+<tr><td><strong>局限</strong></td><td>
+① <strong>无法解释多电子原子</strong>的光谱（连氦都算不准）；<br>
+② 无法说明谱线的<strong>强度与宽度</strong>（只给出位置）；<br>
+③ 无法解释原子如何结合成分子、液体、固体（即化学键问题）；<br>
+④ 逻辑上不自洽：把经典力学（轨道）与量子条件（\(L=n\hbar\)）硬拼在一起，且“定态不辐射”直接违反经典电动力学。
+</td></tr>
+</tbody>
+</table>
+
+<div class="box view">
+<span class="bt">多维视角 · 玻尔模型是一个“半经典过渡物”</span>
+<p>玻尔模型的历史地位很特殊：它<strong>既不是经典理论，也不是量子力学</strong>。它把经典轨道（\(r_n\)、\(v_n\) 都有确定值）与量子条件（\(L=n\hbar\)）嫁接在一起，结果是“能算对答案，但说不清为什么”。</p>
+<p>这种“半经典模型”在物理学史上有固定模式：<strong>它往往出现在新理论的数学形式尚未建立之前，靠“在旧框架上加一条禁令”来勉强拟合数据</strong>。它的价值不在正确，而在<em>指路</em>——它告诉后来者：“能量是离散的，而且离散的方式与 \(1/n^{2}\) 有关。” 1925 年海森堡正是从“应该只谈论可观测的量（频率与强度），而不是不可观测的轨道”出发，抛弃了轨道概念，建立了矩阵力学。</p>
+<p>所以玻尔模型最好的读法是：<strong>一份写得非常成功的“需求文档”</strong>，而不是一份“设计文档”。</p>
+</div>
+
+<!-- ================= 第四篇 ================= -->
+<h2 class="part">Part IV · Synthesis</h2>
+<h3 class="parttitle">第四篇　合观：两条革命线索</h3>
+<div class="partline"></div>
+
+<h3 class="sec"><span class="num">29</span>旧量子论的成就与边界</h3>
+
+<h4>29.1　一条时间线</h4>
+<table>
+<caption>表 4-1　从量子假设到量子力学（1900–1928）</caption>
+<thead><tr><th style="width:12%">年份</th><th style="width:26%">人物</th><th>贡献</th></tr></thead>
+<tbody>
+<tr><td>1900</td><td>普朗克</td><td>能量量子化假设，普朗克公式。</td></tr>
+<tr><td>1905</td><td>爱因斯坦</td><td>光量子，解释光电效应；同年发表狭义相对论。</td></tr>
+<tr><td>1913</td><td>玻尔</td><td>氢原子定态与跃迁模型。</td></tr>
+<tr><td>1916</td><td>密立根</td><td>精密验证光电方程，精确测定 \(h\)。</td></tr>
+<tr><td>1923</td><td>康普顿</td><td>X 射线散射，光子动量的判决性证据。</td></tr>
+<tr><td>1924</td><td>德布罗意</td><td>物质波假设：\(\lambda=h/p\) 对一切粒子成立。</td></tr>
+<tr><td>1925</td><td>海森堡</td><td>矩阵力学——第一个自洽的量子力学形式体系。</td></tr>
+<tr><td>1926</td><td>薛定谔</td><td>波动力学；证明与矩阵力学等价。</td></tr>
+<tr><td>1927</td><td>海森堡 / 玻尔</td><td>不确定性原理；互补原理。</td></tr>
+<tr><td>1928</td><td>狄拉克</td><td>相对论性量子力学（狄拉克方程），预言反粒子。</td></tr>
+</tbody>
+</table>
+
+<h4>29.2　旧量子论的三个“未解”</h4>
+<div class="box warn">
+<span class="bt">为什么必须有一次“二次革命”</span>
+<ol style="margin-bottom:0">
+<li><strong>光谱线强度与宽度</strong>：旧量子论只告诉你“跃迁会发出什么频率”，不告诉你“有多亮”。而强度涉及跃迁概率，需要一个全新的动力学。</li>
+<li><strong>多电子原子</strong>：连氦（两个电子）都算不准。原因不是计算麻烦，而是“每个电子一条轨道”这个图像在量子层面根本不成立——电子不可分辨、状态是整体的。</li>
+<li><strong>波粒二象性的自洽表述</strong>：说“光既是波又是粒子”在哲学上可以，在数学上不行。你需要一个对象，它能同时容纳“叠加”（波）与“计数”（粒子）——那就是<strong>态矢量</strong>与<strong>概率幅</strong>。</li>
+</ol>
+</div>
+
+<p>1925–1926 年的形式体系，本质上是把“量子化条件”从<strong>附加禁令</strong>变成了<strong>代数结构</strong>：</p>
+
+<table>
+<caption>表 4-2　旧量子论与新量子力学的对比</caption>
+<thead><tr><th style="width:22%">问题</th><th style="width:36%">旧量子论（1900–1924）</th><th>量子力学（1925– ）</th></tr></thead>
+<tbody>
+<tr><td>如何量子化</td><td>对经典轨道加条件 \(\oint p\,dq=nh\)、\(L=n\hbar\)</td><td>物理量变成算符，取值是本征值；量子化是<strong>算符不对易</strong>的后果</td></tr>
+<tr><td>电子在哪</td><td>在确定的圆/椭圆轨道上</td><td>没有轨道，只有<strong>概率分布</strong> \(|\psi|^{2}\)</td></tr>
+<tr><td>为什么定态不辐射</td><td>作为假设硬塞进去</td><td>定态是能量本征态，电荷分布<strong>静态</strong>，自然不辐射</td></tr>
+<tr><td>谱线强度</td><td>无法计算</td><td>由跃迁矩阵元给出</td></tr>
+</tbody>
+</table>
+
+<div class="box view">
+<span class="bt">多维视角 · 从“作用量量子化”到“本征值问题”</span>
+<p>玻尔的 \(\oint p\,dq=nh\) 与薛定谔的 \(H\psi=E\psi\)，看起来毫不相干，其实是同一个几何思想的两个阶段。</p>
+<p>玻尔的做法：在<strong>相空间</strong>里画一个闭合轨道，要求它围住的面积是 \(h\) 的整数倍。薛定谔的做法：在<strong>位形空间</strong>里解一个本征值方程，要求波函数单值（这正好给出“整数”）。两者都源自“闭合”这个几何要求——一个要求相空间轨道闭合，一个要求波函数绕一圈回到原值。</p>
+<p>这就是为什么玻尔模型在氢原子上“碰巧”算对：氢的库仑势足够对称，使得“相空间面积量子化”与“本征值”给出同一组能级。而一旦系统复杂（氦、分子），两种做法的差别就暴露了——<strong>只有后者才是对的</strong>。</p>
+<p>这个案例的教训是：一个理论在某个特例上算对，<em>不能</em>证明它是对的。它可能只是恰好与正确答案重合。</p>
+</div>
+
+<h3 class="sec"><span class="num">30</span>六种视角重看这三讲</h3>
+
+<h4>视角一 · 历史：革命不是“推翻”，而是“重划边界”</h4>
+<p>相对论没有废除牛顿力学，量子论也没有废除麦克斯韦方程。它们做的是<strong>重新划定适用域</strong>，并在这个过程中发现：旧理论在边界处的“失效”，恰恰暴露了某个被当成“先验真理”的假设。</p>
+<p>把这个模式抽象出来，你会得到物理学进步的一般公式：</p>
+<div class="eq">$$\text{旧理论}+\text{新实验}\;\to\;\text{矛盾}\;\to\;\text{定位那个“天经地义”的假设}\;\to\;\text{放弃它}\;\to\;\text{新理论（旧理论成为极限）}$$</div>
+<p>两次革命都严格遵循这个公式。所以学会“定位假设”比记住结论重要得多。</p>
+
+<h4>视角二 · 实验：判决性实验的共同结构</h4>
+<p>把 M–M 实验、光电效应、康普顿效应、μ 子计数放在一起看，会发现它们的说服力来自同一个结构：</p>
+<div class="box demo">
+<span class="bt">判决性实验的三个特征</span>
+<ol style="margin-bottom:0">
+<li><strong>两个理论的预言在数量上相差悬殊</strong>（不是一个 5% 的修正，而是一个数量级）：M–M 预期 0.4 条 vs 实测 &lt;0.01 条；μ 子 45 个 vs 540 个；光电效应的“无截止频率” vs “有截止频率”。</li>
+<li><strong>结果对模型参数不敏感</strong>：\(\Delta\lambda\) 与材料无关，\(h\) 的斜率与金属无关。这种“普适性”排除了“参数调错”的可能。</li>
+<li><strong>有一个独立的、定量的预言被事后验证</strong>：玻尔算出 \(R_H\)；康普顿算出 \(\lambda_C\)；普朗克公式同时给出斯特藩–玻尔兹曼与维恩位移。</li>
+</ol>
+</div>
+
+<h4>视角三 · 数学结构：不变量与对称性</h4>
+<p>相对论的核心不是“长度会变”，而是<strong>洛伦兹群下的不变量</strong>（\(s^{2}\)、\(m_0\)、\(E^{2}-p^{2}c^{2}\)）。量子论的核心不是“能量是一份份的”，而是<strong>算符代数</strong>（\([\hat x,\hat p]=i\hbar\)）。</p>
+<p>两者共享一个方法论：<strong>先找到对称性/不变量，再让物理量按它变换</strong>。这是 20 世纪理论物理的主旋律，也是为什么“群论”成了必修课。用一句话概括：</p>
+<div class="eq">$$\text{物理定律}=\text{在某变换群下的不变性}$$</div>
+<p>诺特定理把这句话变成了定量的：<em>每一种连续对称性对应一个守恒量</em>。时间平移 \(\to\) 能量守恒，空间平移 \(\to\) 动量守恒，旋转 \(\to\) 角动量守恒。而相对论的“洛伦兹不变性”给出的守恒量，正是四维动量的各个分量。</p>
+
+<h4>视角四 · 工程：相对论与量子论已经进了你的口袋</h4>
+<table>
+<caption>表 4-3　日常技术中的两场革命</caption>
+<thead><tr><th style="width:24%">技术</th><th style="width:20%">用到的理论</th><th>具体机制</th></tr></thead>
+<tbody>
+<tr><td>GPS / 北斗</td><td>狭义 + 广义相对论</td><td>卫星钟每天净快 39 μs，不修正则每天 11.4 km 误差。</td></tr>
+<tr><td>手机摄像头</td><td>光电效应</td><td>CMOS 感光：光子激发电子–空穴对。</td></tr>
+<tr><td>PET 扫描</td><td>光电效应 + 质能关系</td><td>正负电子湮灭产生两个 511 keV 光子；光电倍增管探测。</td></tr>
+<tr><td>核电站</td><td>\(E=mc^{2}\)</td><td>\(^{235}\mathrm{U}\) 裂变，每次约 174 MeV。</td></tr>
+<tr><td>老式 CRT 电视</td><td>相对论质量</td><td>电子速度达 \(0.13c\sim0.23c\)，\(\gamma\) 修正影响偏转线圈设计；忽略则图像模糊、色彩失真、聚焦失败。</td></tr>
+<tr><td>质子治疗 / 加速器</td><td>相对论动力学</td><td>\(E=\gamma m_0c^{2}\)，磁刚度 \(B\rho=p/q\)。</td></tr>
+<tr><td>半导体 / LED / 激光</td><td>量子论（能带、跃迁）</td><td>带隙决定发光波长。</td></tr>
+</tbody>
+</table>
+
+<p>关于 CRT 那个例子，课件的表述值得记住：电子速度超过光速的 10% 时相对论效应就变得显著；到 30% 时相对论质量比静质量大约 5%（\(\gamma(0.3)=1.048\)）。如果不考虑这一点，偏转线圈就无法准确控制电子束轨迹，导致<strong>图像模糊、色彩失真或聚焦失败</strong>。这是“相对论修正对磁场参数设计是必需的”这一论断的核心原因——<em>电子速度已经进入了“相对论速度区”，经典力学无法准确描述其运动规律</em>。</p>
+
+<h4>视角五 · 哲学：三种“绝对”的退场</h4>
+<p>把这三次退场排在一起，会看到一条清晰的线：</p>
+<ol>
+<li><strong>绝对空间的退场</strong>（相对论）：空间不再是容器，而是与时间交织的关系网。“位置”只有相对于某物才有意义。</li>
+<li><strong>绝对时间的退场</strong>（相对论）：“同时”不再是宇宙事实，而是观察者的切片约定。</li>
+<li><strong>绝对可观测量的退场</strong>（量子论）：“能量”“位置”“动量”不再是对象的固有属性，而是<em>测量结果</em>的统计分布。</li>
+</ol>
+<p>三次退场共享一个模式：<strong>把“世界的属性”重新识别为“关系”或“相互作用的结果”</strong>。这不是相对主义（“什么都对”），而是关系主义（“只有关系是不变的”）。相对论的关系是不变量 \(s^{2}\)，量子论的关系是概率幅之间的干涉。</p>
+
+<h4>视角六 · 学习：三条必须打通的“公式线”</h4>
+<div class="box demo">
+<span class="bt">复习时按这三条线串，而不是按章节背</span>
+<p><strong>线一（时空）</strong>：伽利略变换 \(\to\) 洛伦兹变换 \(\to\) \(\gamma\) \(\to\) \(\Delta t=\gamma\Delta t_0\)、\(L=L_0/\gamma\) \(\to\) 速度变换 \(\to\) 极限 \(c\)。</p>
+<p><strong>线二（动力学）</strong>：\(p=mv\) 失效 \(\to\) \(m=\gamma m_0\) \(\to\) \(p=\gamma m_0v\) \(\to\) \(E=\gamma m_0c^{2}\) \(\to\) \(E_k=(\gamma-1)m_0c^{2}\) \(\to\) \(E^{2}=p^{2}c^{2}+m_0^{2}c^{4}\) \(\to\) \(E=pc\)（光子）。</p>
+<p><strong>线三（量子化）</strong>：黑体谱 \(\to\) \(\varepsilon=h\nu\) \(\to\) \(E=h\nu\)、\(p=h/\lambda\) \(\to\) \(h\nu=E_{k\max}+A\) \(\to\) \(\Delta\lambda=2\lambda_C\sin^{2}(\phi/2)\) \(\to\) \(L=n\hbar\) \(\to\) \(E_n=-13.6/n^{2}\) eV \(\to\) \(1/\lambda=R_H(1/k^{2}-1/n^{2})\)。</p>
+<p style="margin-bottom:0">三条线的交汇点在两处：<strong>光子</strong>（\(E=pc\) 与 \(E=h\nu\) 同时成立）和<strong>原子能级</strong>（\(E=mc^{2}\) 让质量亏损可算，量子化让能级可算）。</p>
+</div>
+
+<div class="aster">· · ·</div>
+
+<h3 class="sec" style="border:none"><span class="num">附录 A</span>常量与换算</h3>
+
+<table>
+<caption>表 A-1　本讲义用到的常量（CODATA 推荐值）</caption>
+<thead><tr><th style="width:34%">量</th><th style="width:26%">符号</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>真空光速</td><td>\(c\)</td><td>\(2.99792458\times10^{8}\ \mathrm{m/s}\)（精确）</td></tr>
+<tr><td>普朗克常数</td><td>\(h\)</td><td>\(6.626070\times10^{-34}\ \mathrm{J\cdot s}\)</td></tr>
+<tr><td>约化普朗克常数</td><td>\(\hbar=h/2\pi\)</td><td>\(1.054572\times10^{-34}\ \mathrm{J\cdot s}\)</td></tr>
+<tr><td>玻尔兹曼常数</td><td>\(k\)</td><td>\(1.380649\times10^{-23}\ \mathrm{J/K}\)</td></tr>
+<tr><td>基本电荷</td><td>\(e\)</td><td>\(1.602177\times10^{-19}\ \mathrm{C}\)</td></tr>
+<tr><td>电子静质量</td><td>\(m_e\)</td><td>\(9.109384\times10^{-31}\ \mathrm{kg}=0.511\ \mathrm{MeV}/c^{2}\)</td></tr>
+<tr><td>质子静质量</td><td>\(m_p\)</td><td>\(1.672622\times10^{-27}\ \mathrm{kg}=938.27\ \mathrm{MeV}/c^{2}\)</td></tr>
+<tr><td>中子静质量</td><td>\(m_n\)</td><td>\(1.674927\times10^{-27}\ \mathrm{kg}=939.57\ \mathrm{MeV}/c^{2}\)</td></tr>
+<tr><td>原子质量单位</td><td>\(\mathrm{u}\)</td><td>\(1.660539\times10^{-27}\ \mathrm{kg}\;\hat=\;931.5\ \mathrm{MeV}/c^{2}\)</td></tr>
+<tr><td>斯特藩–玻尔兹曼常数</td><td>\(\sigma\)</td><td>\(5.670374\times10^{-8}\ \mathrm{W/(m^{2}\cdot K^{4})}\)</td></tr>
+<tr><td>维恩位移常数</td><td>\(b\)</td><td>\(2.897771\times10^{-3}\ \mathrm{m\cdot K}\)</td></tr>
+<tr><td>里德伯常数（氢）</td><td>\(R_H\)</td><td>\(1.096776\times10^{7}\ \mathrm{m^{-1}}\)</td></tr>
+<tr><td>玻尔半径</td><td>\(a_0\)</td><td>\(5.291772\times10^{-11}\ \mathrm{m}=0.529\ \text{Å}\)</td></tr>
+<tr><td>康普顿波长（电子）</td><td>\(\lambda_C\)</td><td>\(2.426310\times10^{-12}\ \mathrm{m}\)</td></tr>
+<tr><td>氢基态能量</td><td>\(E_1\)</td><td>\(-13.6\ \mathrm{eV}\)</td></tr>
+</tbody>
+</table>
+
+<table style="margin-top:26px">
+<caption>表 A-2　常用换算</caption>
+<thead><tr><th style="width:40%">换算</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>\(1\ \mathrm{eV}\)</td><td>\(1.602\times10^{-19}\ \mathrm{J}\)</td></tr>
+<tr><td>\(1\ \mathrm{J}\)</td><td>\(6.242\times10^{18}\ \mathrm{eV}\)</td></tr>
+<tr><td>\(1\ \mathrm{MeV}\)</td><td>\(1.602\times10^{-13}\ \mathrm{J}\)</td></tr>
+<tr><td>\(hc\)</td><td>\(1240\ \mathrm{eV\cdot nm}=1.24\ \mathrm{keV\cdot nm}\)</td></tr>
+<tr><td>\(\hbar c\)</td><td>\(197.3\ \mathrm{eV\cdot nm}=197.3\ \mathrm{MeV\cdot fm}\)</td></tr>
+<tr><td>\(kT\)（室温 300 K）</td><td>\(25.85\ \mathrm{meV}\)</td></tr>
+<tr><td>1 吨 TNT 当量</td><td>\(4.184\times10^{9}\ \mathrm{J}=2.61\times10^{22}\ \mathrm{MeV}\)</td></tr>
+<tr><td>地球–太阳距离</td><td>\(1.496\times10^{13}\ \mathrm{cm}\)（1 AU）</td></tr>
+</tbody>
+</table>
+
+<div class="box expand">
+<span class="bt">实用技巧 · \(hc=1240\ \mathrm{eV\cdot nm}\) 是最好用的心算工具</span>
+<p>光子能量与波长的换算，用 \(E(\mathrm{eV})=\dfrac{1240}{\lambda(\mathrm{nm})}\)：</p>
+<ul style="margin-bottom:0">
+<li>红光 620 nm \(\to\) 2.0 eV；绿光 500 nm \(\to\) 2.48 eV；蓝光 450 nm \(\to\) 2.76 eV。</li>
+<li>X 射线 71.1 pm \(\to\) 17.4 keV（正是康普顿实验的能区）。</li>
+<li>可见光光子能量 \(\sim2\text{–}3\ \mathrm{eV}\)，正好对应半导体带隙（Si 1.1 eV，GaAs 1.4 eV）——这就是为什么太阳能电池用半导体。</li>
+<li>化学键能量 \(\sim1\text{–}5\ \mathrm{eV}\)，所以可见光能引发化学反应（光合作用、光刻胶、视网膜异构化）。</li>
+</ul>
+</div>
+
+<h3 class="sec"><span class="num">附录 B</span>公式速查</h3>
+
+<table>
+<caption>表 B-1　狭义相对论</caption>
+<thead><tr><th style="width:32%">名称</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>洛伦兹因子</td><td>\(\gamma=1/\sqrt{1-\beta^{2}}\)，\(\beta=u/c\)</td></tr>
+<tr><td>洛伦兹变换</td><td>\(x'=\gamma(x-ut)\)，\(t'=\gamma\left(t-\frac{u}{c^{2}}x\right)\)</td></tr>
+<tr><td>Δ 形式</td><td>\(\Delta x'=\gamma(\Delta x-u\Delta t)\)，\(\Delta t'=\gamma\left(\Delta t-\frac{u}{c^{2}}\Delta x\right)\)</td></tr>
+<tr><td>时间膨胀</td><td>\(\Delta t=\gamma\Delta t_0\)（\(\Delta t_0\) 为固有时）</td></tr>
+<tr><td>长度收缩</td><td>\(L=L_0/\gamma\)（\(L_0\) 为固有长度，仅沿运动方向）</td></tr>
+<tr><td>速度变换</td><td>\(v'_x=\dfrac{v_x-u}{1-uv_x/c^{2}}\)，\(v'_y=\dfrac{v_y}{\gamma(1-uv_x/c^{2})}\)</td></tr>
+<tr><td>时空间隔</td><td>\(s^{2}=c^{2}\Delta t^{2}-\Delta r^{2}\)（不变量）</td></tr>
+<tr><td>相对论质量</td><td>\(m=\gamma m_0\)</td></tr>
+<tr><td>相对论动量</td><td>\(p=\gamma m_0v\)</td></tr>
+<tr><td>总能量</td><td>\(E=\gamma m_0c^{2}\)，\(E_0=m_0c^{2}\)</td></tr>
+<tr><td>动能</td><td>\(E_k=(\gamma-1)m_0c^{2}\)</td></tr>
+<tr><td>速度–动能</td><td>\(v^{2}=c^{2}\left[1-\left(1+\frac{E_k}{m_0c^{2}}\right)^{-2}\right]\)</td></tr>
+<tr><td>动量–能量</td><td>\(E^{2}=p^{2}c^{2}+m_0^{2}c^{4}\)，\(v=c^{2}p/E\)</td></tr>
+<tr><td>质量亏损</td><td>\(\Delta E=\Delta m_0c^{2}\)</td></tr>
+<tr><td>固定靶复合粒子</td><td>\(M_0=\sqrt{4m_0^{2}+2m_0E_k/c^{2}}\)</td></tr>
+<tr><td>对撞复合粒子</td><td>\(M_0=2m_0+2E_k/c^{2}\)</td></tr>
+</tbody>
+</table>
+
+<table style="margin-top:26px">
+<caption>表 B-2　量子论前期</caption>
+<thead><tr><th style="width:32%">名称</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>斯特藩–玻尔兹曼</td><td>\(P=\sigma\varepsilon AT^{4}\)，\(\sigma=5.67\times10^{-8}\ \mathrm{W/(m^{2}K^{4})}\)</td></tr>
+<tr><td>维恩位移</td><td>\(\lambda_mT=2.898\times10^{-3}\ \mathrm{m\cdot K}\)</td></tr>
+<tr><td>瑞利–金斯</td><td>\(\rho(\nu,T)=\dfrac{8\pi\nu^{2}}{c^{3}}kT\)</td></tr>
+<tr><td>维恩公式</td><td>\(M_\lambda=\dfrac{C_1}{\lambda^{5}}e^{-C_2/(\lambda T)}\)</td></tr>
+<tr><td>普朗克公式</td><td>\(\rho(\nu,T)=\dfrac{8\pi h\nu^{3}}{c^{3}}\dfrac{1}{e^{h\nu/kT}-1}\)</td></tr>
+<tr><td>普朗克公式（波长）</td><td>\(M_\lambda=\dfrac{2\pi hc^{2}}{\lambda^{5}}\dfrac{1}{e^{hc/\lambda kT}-1}\)</td></tr>
+<tr><td>光子能量/动量</td><td>\(E=h\nu=hc/\lambda\)，\(p=h/\lambda\)，\(m_0=0\)</td></tr>
+<tr><td>光电方程</td><td>\(h\nu=E_{k\max}+A\)，\(\nu_0=A/h\)</td></tr>
+<tr><td>康普顿偏移</td><td>\(\Delta\lambda=2\lambda_C\sin^{2}\dfrac{\phi}{2}\)，\(\lambda_C=\dfrac{h}{m_0c}=2.426\ \mathrm{pm}\)</td></tr>
+<tr><td>里德伯公式</td><td>\(\dfrac{1}{\lambda}=R_H\left(\dfrac{1}{k^{2}}-\dfrac{1}{n^{2}}\right)\)，\(R_H=1.097\times10^{7}\ \mathrm{m^{-1}}\)</td></tr>
+<tr><td>玻尔半径</td><td>\(r_n=n^{2}a_0\)，\(a_0=0.529\ \text{Å}\)</td></tr>
+<tr><td>氢能级</td><td>\(E_n=-\dfrac{13.6}{n^{2}}\ \mathrm{eV}\)</td></tr>
+<tr><td>角动量量子化</td><td>\(L=n\hbar\)</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec"><span class="num">附录 C</span>自检 30 题</h3>
+
+<p style="font-size:14.5px;color:var(--ink-3)">先自己做，再对下面的简答。凡是答不出的，回去找对应小节的方框。</p>
+
+<h4>第一篇</h4>
+<ol style="font-size:15.2px">
+<li>写出伽利略变换，指出其中“哪一条”是绝对时空观的数学表达。</li>
+<li>为什么说“绝对惯性系”在牛顿框架内无法建立？</li>
+<li>以太假说要求的三条属性是什么？哪两条互相冲突？</li>
+<li>M–M 实验的预期条纹移动是多少？为什么它是“二阶”实验？</li>
+<li>M–M 实验的零结果同时否定了哪三件事？</li>
+<li>两条公设是什么？它们表面上的矛盾在哪里？</li>
+<li>“同时性相对”与“光传播需要时间”有什么区别？</li>
+<li>推导光钟的时间膨胀公式，指出每一步用了什么假设。</li>
+<li>什么是固有时？为什么它是最短的？</li>
+<li>GPS 卫星钟每天净快多少？狭义与广义效应各贡献多少？</li>
+<li>双生子佯谬的三种解法各是什么？哪一种最“几何”？</li>
+<li>为什么“绕路”的孪生兄弟反而更年轻？</li>
+<li>长度收缩的推导中，“哪两个事件”分别给出了固有时和固有长度？</li>
+<li>μ 子问题里，地面系看到的是____，μ 子系看到的是____，两者的共同点是____。</li>
+<li>闵氏图上，同时线的斜率是多少？它与世界线关于什么对称？</li>
+<li>为什么“视觉上”看不到长度收缩？Terrell 旋转是什么？</li>
+<li>洛伦兹变换的低速极限是什么？这说明了什么？</li>
+</ol>
+
+<h4>第二篇</h4>
+<ol start="18" style="font-size:15.2px">
+<li>用 Δ 形式导出时间膨胀与长度收缩，需要分别设哪个量为零？</li>
+<li>为什么相对速度不能达到或超过 \(c\)？给出三种论证。</li>
+<li>0.9c 的飞船发射 0.9c 的导弹，地面测得多少？为什么不是 1.8c？</li>
+<li>分裂实验如何证明 \(m=\gamma m_0\)？它用了哪三个前提？</li>
+<li>为什么 \(F=ma\) 在相对论中失效？纵向与横向惯性各是多少？</li>
+<li>光子的静质量是多少？它的动量怎么来的？</li>
+<li>写出 \(E^{2}=p^{2}c^{2}+m_0^{2}c^{4}\) 的三个极限，并说明各自对应什么物理情形。</li>
+<li>1 克 U-235 完全裂变相当于多少吨 TNT？怎么估的？</li>
+<li>为什么对撞机比固定靶“更划算”？用公式说明。</li>
+</ol>
+
+<h4>第三篇</h4>
+<ol start="27" style="font-size:15.2px">
+<li>黑体辐射的普适性指的是什么？为什么它是量子论的起点？</li>
+<li>瑞利–金斯与维恩公式各在哪一端失败？普朗克公式如何同时包含它们？</li>
+<li>为什么“高频模式被冻结”能解决紫外灾难？</li>
+<li>光电效应的三条经典预言分别错在哪里？爱因斯坦方程如何一次性解释？</li>
+<li>康普顿效应为什么比光电效应“更硬”？为什么 \(\Delta\lambda\) 与材料无关？</li>
+<li>玻尔的三条假设是什么？它能算什么、不能算什么？</li>
+</ol>
+
+<div class="aster">· 简答 ·</div>
+
+<div style="font-size:14.6px;line-height:1.85">
+<p><strong>1.</strong> \(x'=x-ut,\;y'=y,\;z'=z,\;t'=t\)。\(t'=t\) 就是绝对时间观。</p>
+<p><strong>2.</strong> 地球自转、公转，太阳绕银心……没有任何参考系真正不加速，所以无法定义“绝对静止”的基准。</p>
+<p><strong>3.</strong> 无处不在、绝对静止、极高刚性 + 极低密度。后两条互相冲突（刚度大通常意味着密度大）。</p>
+<p><strong>4.</strong> \(\Delta N=\frac{2L}{\lambda}\beta^{2}\approx0.4\) 条。因为顺风去逆风回与走斜边，一阶效应互相抵消，只剩 \(\beta^{2}\) 项。</p>
+<p><strong>5.</strong> 否定了以太绝对静止、否定了伽利略变换、确立了光速各向同性且与地球运动无关。</p>
+<p><strong>6.</strong> 光速不变原理与相对性原理。矛盾在于：一个说“没有特殊参考系”，一个说“存在一个对所有系都相同的特殊速度”。</p>
+<p><strong>7.</strong> 延迟是“扣掉传播时间”就能修正的观测效应；同时性相对是坐标系不同造成的判定分歧，扣掉延迟后依然存在。</p>
+<p><strong>8.</strong> 勾股定理 + 光速在两系中都是 \(c\)。只用了光速不变，因此与钟的构造无关。</p>
+<p><strong>9.</strong> 同一地点两事件、由同一只钟测得的时间间隔。由 \(\Delta t=\gamma\Delta t_0\ge\Delta t_0\) 得它最短。</p>
+<p><strong>10.</strong> 净快 39 μs/天：狭义 −7 μs（钟慢），广义 +46 μs（钟快）。</p>
+<p><strong>11.</strong> 加速度绝对性、闵氏图同时线跳变、固有时沿世界线积分。第三种最几何。</p>
+<p><strong>12.</strong> 因为闵氏度规中空间项带负号，\(ds^{2}=c^{2}dt^{2}-dx^{2}\)，“在空间里多走”会让固有时变小，所以惯性直线反而最长。</p>
+<p><strong>13.</strong> 在车上同一地点（车头）发生的两事件给出固有时 \(\Delta t_0\)；在地面同时（\(t=0\) 时刻）测两端给出固有长度 \(L_0\)。</p>
+<p><strong>14.</strong> 时间膨胀；长度收缩；都指向同一个可观测事实（能否到达地面），即同一个时空间隔。</p>
+<p><strong>15.</strong> 斜率 \(v/c^{2}\)（纵轴 \(ct\) 时为 \(v/c\)）；与世界线关于 45° 光锥线对称。</p>
+<p><strong>16.</strong> 因为“看到”的光子来自不同时刻，存在差分时间延迟；结果是看起来“旋转”了，甚至能看到背面。这就是 Terrell 旋转。</p>
+<p><strong>17.</strong> 伽利略变换。说明经典力学是相对论在 \(\beta\ll1\) 时的近似（对应原理）。</p>
+<p><strong>18.</strong> 时间膨胀设 \(\Delta x'=0\)（同地）；长度收缩设 \(\Delta t=0\)（同时）。</p>
+<p><strong>19.</strong> ① \(\gamma\) 虚化/发散；② \(E\to\infty\)；③ 超光速会破坏因果性（闭合因果环）。</p>
+<p><strong>20.</strong> \(v=\frac{1.8c}{1.81}=0.994c\)。因为速度叠加的分母 \(1+uv/c^{2}\) 起了“压制”作用。</p>
+<p><strong>21.</strong> 用了速度变换、动量守恒、质量守恒。三者不能同时成立，除非 \(m=\gamma m_0\)。</p>
+<p><strong>22.</strong> 因为 \(m\) 随速度变，\(dp/dt=m a+v\,dm/dt\)。纵向惯性 \(\gamma^{3}m_0\)，横向 \(\gamma m_0\)。</p>
+<p><strong>23.</strong> \(m_0=0\)；动量由 \(p=E/c=h/\lambda\) 给出，因为 (18.1) 在 \(m_0=0\) 时退化为 \(E=pc\)。</p>
+<p><strong>24.</strong> 经典（\(E_k=p^{2}/2m_0\)）、极端相对论（\(E_k\approx pc\)）、零质量（\(E=pc\)）。</p>
+<p><strong>25.</strong> 约 17 吨。\(174\ \mathrm{MeV}\times2.56\times10^{21}\approx4.45\times10^{23}\ \mathrm{MeV}\)，除以 \(2.61\times10^{22}\ \mathrm{MeV/吨}\)。</p>
+<p><strong>26.</strong> \(M_0\) 对 \(E_k\) 分别是 \(\sqrt{E_k}\) 与 \(E_k\) 的依赖，能量越高对撞机优势越大（大能量下省 \(E_k/m_0c^{2}\) 量级）。</p>
+<p><strong>27.</strong> 谱分布的形状与位置只依赖 \(T\)，与材料形状无关。说明背后有一条不依赖物质细节的普适定律，而经典理论给出的却是发散的。</p>
+<p><strong>28.</strong> 瑞利–金斯在短波端发散（紫外灾难），维恩在长波端偏低。普朗克公式在 \(h\nu\ll kT\) 与 \(h\nu\gg kT\) 两个极限分别退回它们。</p>
+<p><strong>29.</strong> 因为高频模式的激发能 \(h\nu\gg kT\)，平均能量被 \(\exp(-h\nu/kT)\) 指数压低，总能量积分收敛。</p>
+<p><strong>30.</strong> 截止频率（经典说没有）、发射时间（经典说需积累）、最大动能（经典说与光强成正比）。爱因斯坦方程 \(h\nu=E_{k\max}+A\) 一次解决：一次一个光子，能量不够就出不来，够了立刻出来，且最大动能只由 \(\nu\) 决定。</p>
+<p><strong>31.</strong> 它锁定了动量的矢量性（角度依赖）。与材料无关是因为式中只有 \(h,m_0,c,\phi\)；重元素中电子被紧束缚，有效质量变成整个原子，\(\Delta\lambda\to0\)。</p>
+<p><strong>32.</strong> 定态（离散能量、不辐射）、跃迁（\(h\nu=\Delta E\)）、角动量量子化（\(L=n\hbar\)）。能算氢与类氢离子的谱线与里德伯常数，不能算多电子原子、谱线强度与宽度、化学键。</p>
+</div>
+
+<div class="aster">· · ·</div>
+
+<h3 class="sec" style="border:none"><span class="num">后记</span>写在这三讲之后</h3>
+
+<p>把这三份课件读完，最容易留下的印象是“公式好多”。但如果你只带走一句话，我希望是这一句：</p>
+
+<blockquote>
+<p><strong>物理学的每一次跃迁，都不是因为有人算得更准，而是因为有人发现某个“天经地义”的前提其实是一个可放弃的约定。</strong></p>
+<cite>—— 相对论放弃的是“同时”的绝对性；量子论放弃的是“能量”的连续性</cite>
+</blockquote>
+
+<p>还有一层更细腻的东西值得注意。这两场革命在方法上截然不同：</p>
+
+<ul>
+<li><strong>相对论是“演绎型”的</strong>。两条公设，一套数学（洛伦兹群），所有结论都是推出来的。爱因斯坦几乎没做新实验，他用的是“思想实验”和“数学自洽”。</li>
+<li><strong>量子论是“归纳型”的</strong>。从黑体谱、光电效应、康普顿散射、氢光谱四条实验曲线里，一点一点逼出一个常数 \(h\)。二十五年里没有统一框架，全是“打补丁”。</li>
+</ul>
+
+<p>但两者的收束方式相同：<strong>最终都变成一个数学结构</strong>（闵可夫斯基度规 / 希尔伯特空间与算符代数）。而一旦有了结构，原本零散的“效应”就变成了“定理”。这就是为什么学物理最终要学数学结构——不是因为数学“优美”，而是因为<em>只有结构能告诉你“哪些结论是必然的，哪些只是碰巧”</em>。</p>
+
+<p>最后留一个问题给你自己：第九章结束在 1913 年的玻尔模型，第八章结束在 1905 年的质能关系。而真实的历史是——1925 年的量子力学，是在<strong>狭义相对论已经就位二十年之后</strong>才建立的。为什么相对论性量子力学（狄拉克方程，1928）比非相对论量子力学晚了三年？这个时间差里藏着什么物理困难？</p>
+
+<p>想清楚这个问题，你就已经站在第十章门口了。</p>
+
+<div style="margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3);font-family:'Source Han Sans SC','PingFang SC',sans-serif;">
+本讲义依据大湾区大学《物理原理 I》第八章（Special Relativity Ⅰ / Ⅱ）与第九章（Early Explorations in Quantum Mechanics）课件整理、翻译并扩展。公式编号与课件原页次对应关系见各节标注；拓展框、误区框、视角框为额外补充内容。<br>
+建议阅读顺序：全文顺读一遍（约 2 小时）→ 附录 C 自检 → 针对答错的题回读对应小节 → 用附录 B 做考前速查。
+</div>
+
+<!--END-->
+
+</div>
+</body>
+</html>
